@@ -1,0 +1,117 @@
+/* Site-bound support directory; conversations start only after selection. */
+.ng-support-chat {
+  position: fixed; z-index: var(--ng-layer-support, 320);
+  right: max(18px, env(safe-area-inset-right, 0px));
+  bottom: calc(var(--ng-shell-nav-height) + env(safe-area-inset-bottom, 0px) + 18px);
+  pointer-events: none; color: var(--ng-shell-text); font-family: inherit;
+}
+.ng-support-chat *, .ng-support-chat *::before, .ng-support-chat *::after { box-sizing: border-box; }
+.ng-support-chat [hidden] { display: none !important; }
+.ng-support-chat img[data-support-art], .ng-support-chat img[data-support-logo] { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ng-support-chat img[data-support-logo] { border-radius: 50%; }
+.ng-support-chat button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ng-support-chat :is(button, a, textarea):focus-visible, .ng-support-attach:focus-within { outline: 2px solid var(--ng-shell-primary); outline-offset: 3px; }
+.ng-support-chat .ng-support-launcher {
+  display: flex; align-items: center; justify-content: center; gap: 7px; pointer-events: auto;
+  min-width: 118px; height: 52px; margin: 0; padding: 5px 17px 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--ng-shell-primary) 25%, var(--ng-shell-line)); border-radius: 999px;
+  background: var(--ng-shell-surface-strong); color: var(--ng-shell-text);
+  box-shadow: 0 7px 26px color-mix(in srgb, var(--ng-shell-primary) 20%, transparent);
+}
+.ng-support-launcher__icon { width: 40px; height: 40px; }
+.ng-support-launcher__label { font-size: 14px; font-weight: 700; white-space: nowrap; }
+.ng-support-chat .ng-support-panel {
+  /* Support is a reading surface, not a glass card. Keep the exception local
+     so the launcher, navigation and ordinary cards retain their glass skin. */
+  --ng-shell-surface: var(--ng-panel-solid, #fff);
+  --ng-shell-surface-strong: var(--ng-panel-solid, #fff);
+  position: absolute; right: 0; bottom: 65px; width: min(390px, calc(100vw - 28px));
+  height: min(560px, calc(100dvh - var(--ng-shell-nav-height) - 108px)); min-height: 0;
+  display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; pointer-events: auto;
+  border: 1px solid var(--ng-shell-line); border-radius: 24px;
+  background:var(--ng-surface-decor),var(--ng-shell-surface-strong); color: var(--ng-shell-text);
+  box-shadow: 0 20px 70px rgba(12, 16, 40, .24); isolation: isolate;
+}
+.ng-support-chat .ng-support-panel__header {
+  display: flex; align-items: center; gap: 11px; width: 100%; max-width: none; margin: 0; min-height: 82px; padding: 16px;
+  color: var(--ng-shell-text); border: 0; border-bottom: 1px solid var(--ng-shell-line); border-radius: 0;
+  background: linear-gradient(110deg, color-mix(in srgb, var(--ng-shell-primary) 9%, var(--ng-shell-surface-strong)), color-mix(in srgb, var(--ng-shell-accent) 3%, var(--ng-shell-surface-strong))), var(--ng-shell-surface-strong);
+  box-shadow: none;
+}
+.ng-support-panel__header::before, .ng-support-panel__header::after { content: none !important; }
+.ng-support-panel__avatar { width: 48px; height: 48px; flex: 0 0 48px; }
+.ng-support-panel__heading { min-width: 0; display: grid; gap: 5px; }
+.ng-support-panel__heading strong { font-size: 18px; line-height: 1.25; letter-spacing: .02em; }
+.ng-support-panel__heading small { font-size: 12px; line-height: 1.4; color: var(--ng-shell-muted); }
+.ng-support-chat .ng-support-panel__close { margin-left: auto; flex: 0 0 36px; width: 36px; height: 36px; min-height: 36px; }
+.ng-support-directory { overflow-y: auto; overscroll-behavior: contain; padding: 16px; scrollbar-width: thin; }
+.ng-support-directory__intro { margin: 0 0 12px; font-size: 12px; color: var(--ng-shell-muted); }
+.ng-support-channels { display: grid; gap: 10px; }
+.ng-support-chat .ng-support-channel {
+  width: 100%; min-height: 76px; padding: 12px; display: flex; align-items: center; gap: 10px;
+  border: 1px solid var(--ng-shell-line); border-radius: 17px; box-shadow: none;
+  background: var(--ng-shell-surface); color: var(--ng-shell-text); text-align: left; text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.ng-support-chat .ng-support-channel:hover { border-color: var(--ng-shell-primary); background: color-mix(in srgb, var(--ng-shell-primary) 5%, var(--ng-shell-surface)); }
+.ng-support-chat .ng-support-channel--chat { border-color: color-mix(in srgb, var(--ng-shell-primary) 34%, var(--ng-shell-line)); background: color-mix(in srgb, var(--ng-shell-primary) 7%, var(--ng-shell-surface)); }
+.ng-support-channel__art { width: 42px; height: 42px; flex: 0 0 42px; }
+.ng-support-channel__text { min-width: 0; flex: 1; display: grid; gap: 5px; }
+.ng-support-channel__text strong { font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; font-weight: 700; }
+.ng-support-channel__text small { font-size: 11px; line-height: 1.45; color: var(--ng-shell-muted); overflow-wrap: anywhere; }
+.ng-support-channel__text .ng-support-channel__contact { font-variant-numeric: tabular-nums; }
+.ng-support-channel__presence {
+  display: inline-block; width: 7px; height: 7px; margin-inline-start: 7px;
+  border-radius: 50%; vertical-align: .08em; background: #8c97aa;
+}
+.ng-support-channel__presence.is-online { background: #20b879; animation: ng-support-presence-pulse 1.8s ease-in-out infinite; }
+.ng-support-channel__presence.is-away { background: #ce9634; }
+.ng-support-channel__presence.is-offline, .ng-support-channel__presence.is-unknown { background: #8c97aa; }
+@keyframes ng-support-presence-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .48; } }
+html.ng-page-hidden .ng-support-channel__presence { animation-play-state: paused; }
+.ng-support-channel__action { font-size: 11px; font-weight: 650; color: var(--ng-shell-primary); white-space: nowrap; }
+.ng-support-directory__note { margin: 16px 2px 0; font-size: 10px; line-height: 1.6; color: var(--ng-shell-muted); overflow-wrap: anywhere; }
+.ng-support-conversation { min-height: 0; display: flex; flex-direction: column; background: var(--ng-shell-surface-strong); }
+.ng-support-chat .ng-support-back { align-self: flex-start; margin: 8px 14px 0; padding: 7px 4px; min-height: 32px; font-size: 12px; color: var(--ng-shell-primary); border: 0; border-radius: 6px; background: transparent; box-shadow: none; }
+.ng-support-messages { flex: 1; min-height: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.ng-support-messages:empty::before { content: "您好，请问有什么可以帮您？"; align-self: flex-start; max-width: 88%; padding: 12px 14px; font-size: 14px; line-height: 1.7; color: var(--ng-shell-text); border: 1px solid var(--ng-shell-line); border-radius: 5px 17px 17px; background: var(--ng-shell-surface); }
+.ng-support-message { max-width: 86%; display: grid; gap: 5px; }
+.ng-support-message--visitor { align-self: flex-end; justify-items: end; }
+.ng-support-message--agent { align-self: flex-start; justify-items: start; }
+.ng-support-message__origin { padding: 0 3px; font-size: 10px; line-height: 14px; color: var(--ng-shell-muted); }
+.ng-support-message__bubble { max-width: 100%; overflow: hidden; border: 1px solid var(--ng-shell-line); border-radius: 5px 17px 17px; background: var(--ng-shell-surface); }
+.ng-support-message--visitor .ng-support-message__bubble { background: var(--ng-shell-primary); color: var(--ng-shell-action-text); border-color: transparent; border-radius: 17px 5px 17px 17px; }
+.ng-support-message__bubble p { margin: 0; padding: 10px 13px; font-size: 14px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ng-support-message__bubble :is(img, video) { display: block; width: min(250px, 64vw); max-height: 240px; object-fit: contain; background: rgba(0, 0, 0, .1); }
+.ng-support-message time { padding: 0 3px; font-size: 10px; color: var(--ng-shell-muted); }
+.ng-support-status { min-height: 24px; margin: 0; padding: 4px 17px; font-size: 12px; line-height: 16px; color: var(--ng-shell-muted); }
+.ng-support-status[data-tone="success"] { color: var(--color-success, #087557); }
+.ng-support-status[data-tone="error"] { color: var(--color-error, #b32943); }
+.ng-support-file { display: flex; align-items: center; gap: 8px; margin: 0 12px 6px; padding: 5px 8px; border: 1px solid var(--ng-shell-line); border-radius: 10px; background: var(--ng-shell-surface); }
+.ng-support-file span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; }
+.ng-support-chat .ng-support-file button { width: 28px; height: 28px; min-height: 28px; flex: 0 0 28px; }
+.ng-support-chat .ng-support-composer { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 4px; margin: 0 12px; padding: 6px; border: 1px solid var(--ng-shell-line); border-radius: 17px; background: var(--ng-shell-surface); }
+.ng-support-chat .ng-support-attach { width: 44px; height: 44px; padding: 0; margin: 0; display: grid; place-items: center; border: 0; border-radius: 11px; background: transparent; cursor: pointer; }
+.ng-support-attach span[aria-hidden="true"] { display: block; width: 32px; height: 32px; }
+.ng-support-chat .ng-support-composer textarea { display: block; width: 100%; min-width: 0; min-height: 40px; height: 40px; max-height: 100px; margin: 0; padding: 9px 5px; resize: none; border: 0; border-radius: 0; outline: 0; box-shadow: none; background: transparent; color: var(--ng-shell-text); caret-color: var(--ng-shell-primary); font: inherit; font-size: 16px; line-height: 22px; }
+.ng-support-composer textarea::placeholder { color: var(--ng-shell-muted); font-size: 14px; }
+/* Global form skins use !important; keep one focus ring around the composer. */
+html body .ng-support-chat .ng-support-composer textarea,
+html body .ng-support-chat .ng-support-composer textarea:focus,
+html body .ng-support-chat .ng-support-composer textarea:focus-visible { border: 0 !important; border-radius: 0 !important; outline: none !important; box-shadow: none !important; background: transparent !important; }
+.ng-support-chat .ng-support-composer:focus-within { border-color: var(--ng-shell-primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ng-shell-primary) 12%, transparent); }
+.ng-support-chat .ng-support-send { display: grid; place-items: center; width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 4px; border: 1px solid color-mix(in srgb, var(--ng-shell-primary) 15%, var(--ng-shell-line)); border-radius: 12px; background: color-mix(in srgb, var(--ng-shell-primary) 12%, var(--ng-shell-surface-strong)); box-shadow: none; }
+.ng-support-composer :is(button, input, textarea):disabled { opacity: .5; cursor: wait; }
+.ng-support-hint { margin: 0; padding: 8px 12px 12px; text-align: center; font-size: 10px; color: var(--ng-shell-muted); }
+.ng-support-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 768px) {
+  .ng-support-chat { right: 12px; bottom: calc(var(--ng-shell-nav-height) + env(safe-area-inset-bottom, 0px) + 12px); }
+  .ng-support-chat .ng-support-launcher { width: 54px; min-width: 54px; height: 54px; padding: 5px; }
+  .ng-support-launcher__label { display: none; }
+  .ng-support-chat .ng-support-panel { bottom: 66px; width: min(390px, calc(100vw - 24px)); height: min(560px, calc(100dvh - var(--ng-shell-nav-height) - 104px)); }
+}
+@media (max-height: 540px) {
+  .ng-support-chat .ng-support-panel { position: fixed; inset: 8px 12px auto auto; height: calc(100dvh - 16px); }
+  .ng-support-chat .ng-support-panel__header { min-height: 64px; padding: 8px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .ng-support-chat .ng-support-panel, .ng-support-channel__presence { animation: none; } .ng-support-chat .ng-support-channel { transition: none; } }

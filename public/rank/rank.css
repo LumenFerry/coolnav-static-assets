@@ -1,0 +1,171 @@
+.ng-rank-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 7px; margin-bottom: 14px; border: 1px solid var(--ng-shell-card-border); border-radius: 20px; background: color-mix(in srgb, var(--ng-shell-primary) 5%, var(--ng-shell-surface-strong)); }
+.ng-community-page .ng-rank-tab { min-width: 0; min-height: 56px; padding: 9px 12px; border: 1px solid transparent; border-radius: 15px; color: var(--ng-shell-muted); background: transparent; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.3; cursor: pointer; }
+.ng-rank-tab.active { color: var(--ng-shell-primary); background: var(--ng-shell-surface-strong); border-color: var(--ng-shell-card-border); box-shadow: 0 2px 8px color-mix(in srgb, var(--ng-shell-text) 8%, transparent); }
+.ng-rank-tab:hover:not(.active) { color: var(--ng-shell-text); background: color-mix(in srgb, var(--ng-shell-primary) 7%, transparent); }
+.ng-rank-tab:focus-visible { outline: 2px solid var(--ng-shell-primary); outline-offset: -3px; }
+/* Generic theme packs apply !important to all [role=tab] controls. Keep this
+   two-state weekly switch a single quiet surface across all seven skins. */
+html.ng-skin-active body.ng-community-page .ng-rank-tabs .ng-rank-tab { color: var(--ng-shell-muted) !important; border-color: transparent !important; background: transparent !important; background-image: none !important; box-shadow: none !important; }
+html.ng-skin-active body.ng-community-page .ng-rank-tabs .ng-rank-tab[aria-selected="true"] { color: var(--ng-shell-primary) !important; border-color: var(--ng-shell-card-border) !important; background: var(--ng-shell-surface-strong) !important; background-image: none !important; box-shadow: 0 2px 8px color-mix(in srgb, var(--ng-shell-text) 8%, transparent) !important; }
+html.ng-skin-active body.ng-community-page .ng-rank-tab::after { content: none !important; }
+.ng-rank-rule { margin: 18px 0 0; color: var(--ng-shell-muted); font-size: 13px; line-height: 1.75; }
+.ng-rank-period-state { margin: 0 0 16px; color: var(--ng-shell-text); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.ng-rank-period-state:empty { display: none; }
+.ng-rank-mine-card--loading { visibility: hidden; pointer-events: none; }
+.ng-rank-state:empty { display: none; }
+#ng-rank-board { min-height: 350px; }
+.ng-rank-podium {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 20px); min-height: 350px; margin-bottom: 16px; padding: 28px 26px 24px;
+  align-items: end; overflow: visible; border: 0; border-radius: 0; background: transparent;
+}
+.ng-rank-podium[data-count="1"] { grid-template-columns: minmax(220px, 340px); justify-content: center; }
+.ng-rank-podium[data-count="2"] { grid-template-columns: repeat(2, minmax(180px, 300px)); justify-content: center; }
+.ng-rank-podium-card {
+  --rank-accent: #d4a72c; --rank-deep: #73531b; position: relative; z-index: 1; display: flex; min-width: 0;
+  padding: 0; flex-direction: column; align-items: center; justify-content: flex-end; border: 0; background: none; text-align: center;
+}
+.ng-rank-podium-card.is-first { --rank-accent: #f4c44e; --rank-deep: #8b5f08; z-index: 3; }
+.ng-rank-podium-card.is-second { --rank-accent: #c6d3e3; --rank-deep: #58697f; z-index: 2; }
+.ng-rank-podium-card.is-third { --rank-accent: #dd9865; --rank-deep: #834a2d; }
+.ng-rank-podium-plaque {
+  position: relative; z-index: 4; display: flex; width: min(100%, 286px); min-height: 132px; padding: 4px 10px 10px;
+  flex-direction: column; justify-content: center; border: 0; border-radius: 0; color: var(--ng-shell-text);
+  background: transparent; box-shadow: none;
+}
+.is-first .ng-rank-podium-plaque { min-height: 154px; box-shadow: none; }
+.ng-rank-podium-identity { display: flex; min-width: 0; min-height: 84px; align-items: center; justify-content: center; }
+.ng-rank-podium-name { display: block; max-width: 100%; overflow: hidden; color: var(--ng-shell-text); font-size: 16px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+.ng-rank-podium-points { display: flex; min-width: 0; margin-top: 5px; align-items: baseline; justify-content: center; gap: 5px; color: var(--ng-shell-muted); font-variant-numeric: tabular-nums; }
+.ng-rank-podium-points small { font-size: 11px; font-weight: 600; }
+.ng-rank-podium-points strong { min-width: 0; overflow: hidden; color: var(--ng-shell-text); font-size: clamp(15px, 2vw, 20px); font-weight: 800; letter-spacing: -.02em; text-overflow: ellipsis; white-space: nowrap; }
+.ng-rank-podium-points em { font-size: 10px; font-style: normal; }
+.ng-rank-podium-card .ng-identity { --text: var(--ng-shell-text); --card: transparent; --primary: var(--rank-accent); display: flex; min-width: 0; margin: 0; flex-direction:column; align-items:center; justify-content: center; gap: 4px; color: var(--ng-shell-text); }
+.ng-rank-podium-card .ng-identity-frame { width: 80px; height: 80px; border-color: var(--rank-accent); }
+.ng-rank-podium-card.is-first .ng-identity-frame { width: 96px; height: 96px; }
+.ng-rank-podium-card .ng-identity-avatar { inset:var(--ng-avatar-inset); width:auto; height:auto; color: #fff; background: color-mix(in srgb, var(--rank-accent) 22%, #10213a); font-size: 15px; }
+.ng-rank-podium-card .ng-identity-details { align-items:center; justify-content: center; }
+.ng-rank-podium-card .ng-identity-name-row { justify-content:center; }
+.ng-rank-podium-card .ng-identity-name { max-width: 12ch; color: var(--ng-shell-text); font-size: 14px; }
+.ng-rank-podium-card .ng-identity-badge { width:20px; height:20px; min-width:20px; }
+.ng-rank-pedestal-art { position:relative; z-index:1; display:block; width:min(106%,318px); height:186px; margin-top:-28px; pointer-events:none; filter:drop-shadow(0 16px 13px rgba(5,14,32,.22)); }
+.ng-rank-pedestal-art img { display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; background:transparent; }
+.is-first .ng-rank-pedestal-art { width:min(116%,350px); height:226px; margin-top:-36px; }
+.is-second .ng-rank-pedestal-art { height:194px; }
+.is-third .ng-rank-pedestal-art { height:178px; }
+.ng-rank-list { display: flex; flex-direction: column; gap: 8px; }
+.ng-rank-extra { display: flex; flex-direction: column; gap: 8px; }
+.ng-rank-extra[hidden] { display: none; }
+.ng-community-page .ng-rank-more { align-self: center; min-height: 42px; margin-top: 4px; padding: 8px 18px; border: 1px solid var(--ng-shell-card-border); border-radius: 12px; color: var(--ng-shell-primary); background: var(--ng-shell-surface-strong); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.ng-community-page .ng-rank-more:hover { background: color-mix(in srgb, var(--ng-shell-primary) 7%, var(--ng-shell-surface-strong)); }
+.ng-community-page .ng-rank-more:focus-visible { outline: 2px solid var(--ng-shell-primary); outline-offset: 3px; }
+.ng-rank-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) minmax(72px, auto); gap: 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--ng-shell-card-border); border-radius: 14px; background: var(--ng-shell-card-bg); }
+.ng-rank-row .ng-identity { gap:8px; }
+.ng-rank-row .ng-identity-frame { width:40px; height:40px; }
+.ng-rank-row.is-mine { border-color: var(--ng-shell-primary); background:var(--ng-surface-decor),var(--community-tint); }
+.ng-rank-no { color: var(--ng-shell-muted); font-weight: 650; text-align: center; }
+.ng-rank-name { min-width: 0; color: var(--ng-shell-text); font-size: 14px; overflow-wrap: anywhere; }
+.ng-rank-badge { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 6px; color: var(--ng-shell-text); background: var(--community-tint); font-size: 11px; }
+.ng-rank-points { color: var(--ng-shell-text); font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+.ng-rank-points small { display:block;color:var(--ng-shell-muted);font-size:11px;font-weight:500; }
+.ng-community-page .ng-rank-mine { margin: 0 0 14px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.ng-rank-mine-card {
+  --rank-award-accent: color-mix(in srgb, var(--ng-shell-accent) 70%, var(--ng-shell-primary));
+  display: grid; min-width: 0; min-height: 116px; padding: 20px 24px; grid-template-columns: minmax(150px, .75fr) minmax(260px, 1.25fr); align-items: center; gap: 24px;
+  border: 1px solid color-mix(in srgb, var(--rank-award-accent) 52%, var(--ng-shell-card-border)); border-radius: 22px;
+  color: var(--ng-shell-text); background:var(--ng-surface-decor),color-mix(in srgb, var(--rank-award-accent) 9%, var(--ng-shell-surface-strong));
+}
+.ng-rank-mine-main { display: grid; min-width: 0; gap: 5px; }
+.ng-rank-mine-main h3 { margin: 0; color: var(--ng-shell-muted); font-size: 14px; font-weight: 650; }
+.ng-rank-mine-placement { color: var(--ng-shell-text); font-size: clamp(22px, 3vw, 30px); line-height: 1.25; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ng-rank-mine-name { max-width: 22ch; overflow: hidden; color: var(--ng-shell-muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.ng-rank-mine-side { display: grid; width: min(100%, 48ch); min-width: 0; gap: 6px; justify-self: end; justify-items: end; text-align: right; }
+.ng-rank-mine-progress { color: var(--ng-shell-text); font-size: 14px; font-weight: 650; line-height: 1.6; overflow-wrap: anywhere; }
+.ng-rank-mine-score { color: var(--ng-shell-muted); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.ng-rank-mine-card--guest .ng-community-button { min-height: 38px; margin-top: 4px; padding: 7px 14px; font-size: 12px; }
+.ng-rank-prize-dialog button:focus-visible { outline: 2px solid var(--ng-shell-primary); outline-offset: 3px; }
+.ng-rank-prize-dialog {
+  --rank-award-accent: color-mix(in srgb, var(--ng-shell-accent) 70%, var(--ng-shell-primary));
+  box-sizing: border-box; width: min(720px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  margin: auto; padding: 26px; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--ng-shell-card-border); border-radius: 24px;
+  color: var(--ng-shell-text); background:var(--ng-surface-decor),var(--ng-shell-surface-strong); box-shadow: 0 24px 72px rgba(8, 18, 38, .25);
+}
+.ng-rank-prize-dialog::backdrop { background: rgba(8, 18, 38, .62); backdrop-filter: blur(5px); }
+.ng-rank-prize-head { display: flex; min-width: 0; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.ng-rank-prize-head h2 { margin: 5px 0 0; color: var(--ng-shell-text); font-size: clamp(22px, 3vw, 28px); line-height: 1.3; }
+.ng-rank-prize-eyebrow { color: var(--rank-award-accent); font-size: 11px; font-weight: 800; letter-spacing: .14em; }
+.ng-rank-prize-close { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--ng-shell-text); background: var(--ng-shell-surface); font: inherit; font-size: 28px; line-height: 1; cursor: pointer; }
+.ng-rank-prize-period { margin: 12px 0 18px; color: var(--ng-shell-muted); font-size: 12px; line-height: 1.6; }
+.ng-rank-prize-list { display: grid; gap: 12px; }
+.ng-rank-prize-card { display: grid; min-width: 0; padding: 16px 20px; gap: 2px; border: 1px solid color-mix(in srgb, var(--rank-award-accent) 45%, var(--ng-shell-card-border)); border-radius: 17px; background:var(--ng-surface-decor),color-mix(in srgb, var(--rank-award-accent) 5%, var(--ng-shell-surface-strong)); }
+.ng-rank-prize-place { color: var(--ng-shell-muted); font-size: 13px; font-weight: 650; }
+.ng-rank-prize-value { color: var(--ng-shell-text); font-size: 23px; line-height: 1.25; font-weight: 800; overflow-wrap: anywhere; }
+.ng-rank-prize-value small { font-size: 14px; font-weight: 750; }
+.ng-rank-prize-detail { color: var(--ng-shell-muted); font-size: 12px; }
+.ng-rank-prize-extra { margin: 6px 0 0; padding-left: 18px; color: var(--ng-shell-primary); font-size: 12px; line-height: 1.6; }
+.ng-rank-prize-state { padding: 24px 16px; border: 1px solid var(--ng-shell-card-border); border-radius: 14px; color: var(--ng-shell-muted); background: var(--ng-shell-card-bg); text-align: center; }
+.ng-rank-prize-state button { margin-left: 6px; padding: 5px 8px; border: 0; color: var(--ng-shell-primary); background: transparent; font: inherit; font-weight: 750; cursor: pointer; }
+.ng-rank-prize-note { margin: 6px 0 0; color: var(--ng-shell-muted); font-size: 12px; line-height: 1.6; }
+.ng-rank-reward-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--ng-shell-card-border); }
+.ng-rank-reward-row > div { min-width: 0; overflow-wrap: anywhere; }
+.ng-rank-reward-row:last-child { border: 0; padding-bottom: 0; }
+.ng-rank-reward-title { font-size: 14px; font-weight: 650; }
+.ng-rank-reward-state { color: var(--ng-shell-muted); font-size: 13px; }
+.ng-rank-claim-btn { flex: none; }
+@media (max-width: 600px) {
+  .ng-rank-tabs { gap: 5px; padding: 5px; border-radius: 17px; }
+  .ng-community-page .ng-rank-tab { min-height: 48px; padding: 7px 5px; border-radius: 12px; font-size: clamp(12px, 3.7vw, 15px); }
+  .ng-rank-mine-card { min-height: 0; padding: 16px; grid-template-columns: minmax(0, 1fr); gap: 12px; border-radius: 18px; }
+  .ng-rank-mine-side { width: 100%; justify-self: stretch; justify-items: start; text-align: left; }
+  .ng-rank-mine-progress { font-size: 13px; }
+  .ng-rank-prize-dialog { padding: 18px 15px; border-radius: 18px; }
+  .ng-rank-prize-card { padding: 14px 15px; }
+  #ng-rank-board { min-height: 286px; }
+  .ng-rank-podium { gap: 4px; min-height: 286px; padding: 18px 5px 16px; }
+  .ng-rank-podium[data-count="1"] { grid-template-columns: minmax(190px, 250px); }
+  .ng-rank-podium[data-count="2"] { grid-template-columns: repeat(2, minmax(120px, 210px)); }
+  .ng-rank-podium-plaque { width: 100%; min-height: 104px; padding: 3px 4px 6px; }
+  .is-first .ng-rank-podium-plaque { min-height: 122px; }
+  .ng-rank-podium-identity { min-height: 62px; }
+  .ng-rank-podium-name { max-width: 9ch; font-size: 12px; }
+  .ng-rank-podium-card .ng-identity { gap: 2px; }
+  .ng-rank-podium-card .ng-identity-frame { width: 58px; height: 58px; border-width: 2px; }
+  .ng-rank-podium-card.is-first .ng-identity-frame { width: 68px; height: 68px; }
+  .ng-rank-podium-card .ng-identity-avatar { inset:var(--ng-avatar-inset); width:auto; height:auto; font-size: 11px; }
+  .ng-rank-podium-card .ng-identity-details { gap: 2px 4px; }
+  .ng-rank-podium-card .ng-identity-name { max-width: 8ch; font-size: 10px; }
+  .ng-rank-podium-card .ng-identity-badge { width:16px; height:16px; min-width:16px; }
+  .ng-rank-podium-points { margin-top: 2px; gap: 2px; }
+  .ng-rank-podium-points small { font-size: 8px; }
+  .ng-rank-podium-points strong { max-width: 9ch; font-size: clamp(10px, 3.2vw, 13px); }
+  .ng-rank-podium-points em { font-size: 7px; }
+  .ng-rank-pedestal-art { width:108%; height:108px; margin-top:-18px; }
+  .is-first .ng-rank-pedestal-art { width:118%; height:142px; margin-top:-25px; }
+  .is-second .ng-rank-pedestal-art { height:116px; }
+  .is-third .ng-rank-pedestal-art { height:102px; }
+  .ng-rank-row { grid-template-columns: 24px minmax(0, 1fr) auto; gap: 8px; padding: 12px; }
+  .ng-rank-row .ng-identity-frame { width:34px; height:34px; }
+  .ng-rank-points { font-size: 13px; }
+}
+
+/* Prize tiers read as two compact columns on roomy dialogs. The weekly rule
+   remains after the list, available on demand without dominating the page. */
+.ng-rank-prize-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ng-rank-prize-card { align-content: center; }
+.ng-rank-prize-note { grid-column: 1 / -1; }
+.ng-rank-rule-details { margin-top: 18px; border-top: 1px solid var(--ng-shell-card-border); }
+.ng-rank-rule-details summary { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; color: var(--ng-shell-muted); font-size: 13px; font-weight: 650; cursor: pointer; list-style: none; }
+.ng-rank-rule-details summary::-webkit-details-marker { display: none; }
+.ng-rank-rule-details summary::after { content: '查看说明 ›'; color: var(--ng-shell-primary); font-size: 12px; }
+.ng-rank-rule-details[open] summary::after { content: '收起说明 ⌃'; }
+.ng-rank-rule-details summary:focus-visible { outline: 2px solid var(--ng-shell-primary); outline-offset: 2px; }
+.ng-rank-rule-details .ng-rank-rule { margin: 0 0 8px; }
+@media (max-width: 620px) {
+  .ng-rank-prize-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 380px) and (max-width: 600px) {
+  .ng-rank-mine-card { grid-template-columns: minmax(105px, .7fr) minmax(0, 1.3fr); gap: 10px; }
+  .ng-rank-mine-side { width: 100%; justify-items: end; text-align: right; }
+  .ng-rank-mine-placement { font-size: clamp(19px, 5.2vw, 25px); white-space: normal; }
+  .ng-rank-mine-progress { font-size: 12px; line-height: 1.5; }
+}

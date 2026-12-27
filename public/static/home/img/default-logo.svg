@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="g" x1="18" y1="16" x2="142" y2="146" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#62b7ff"/>
+      <stop offset=".52" stop-color="#2f7bff"/>
+      <stop offset="1" stop-color="#0b4db8"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="44" fill="#eef4ff"/>
+  <circle cx="80" cy="80" r="62" fill="url(#g)"/>
+  <text x="80" y="100" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="60" font-weight="800" fill="#fff">酷</text>
+</svg>

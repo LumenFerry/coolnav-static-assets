@@ -1,0 +1,157 @@
+/* 会员系统管理页样式：轻量管理界面，复用原站变量 */
+.ng-admin-wrap { max-width:1080px; margin:0 auto; padding:0 16px 60px; }
+.ng-admin-header { margin-top:14px; border:1px solid #e4eaf2; border-radius:18px; background:var(--card, rgba(255,255,255,.92)); box-shadow:0 10px 30px rgba(16,24,40,.07); }
+.ng-admin-header-row { display:flex; align-items:center; justify-content:space-between; min-height:60px; padding:10px 20px; }
+.ng-admin-title { color:var(--text, #101828); font-size:17px; font-weight:900; }
+.ng-admin-back { display:inline-flex; min-height:34px; padding:0 16px; align-items:center; justify-content:center; color:var(--primary, #2f6bff); font-size:13px; font-weight:800; text-decoration:none; border:1px solid color-mix(in srgb,var(--primary, #2f6bff) 28%,transparent); border-radius:10px; background:color-mix(in srgb,var(--card, #fff) 92%,var(--primary, #2f6bff) 8%); cursor:pointer; }
+.ng-admin-nav { display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
+.ng-admin-navlink { display:inline-flex; min-height:34px; padding:0 13px; align-items:center; justify-content:center; color:var(--muted, #667085); font-size:13px; font-weight:700; text-decoration:none; border-radius:9px; white-space:nowrap; }
+.ng-admin-navlink:hover { color:var(--primary, #2f6bff); background:color-mix(in srgb,var(--primary, #2f6bff) 8%,transparent); }
+.ng-admin-navlink--active { color:var(--primary, #2f6bff); background:color-mix(in srgb,var(--primary, #2f6bff) 10%,transparent); }
+.ng-admin-quick { display:flex; flex-wrap:wrap; gap:7px; padding:11px 20px 13px; border-top:1px solid var(--line, #e4eaf2); }
+.ng-admin-quick button { min-height:30px; padding:0 12px; color:var(--text, #101828); font:inherit; font-size:12px; font-weight:700; border:1px solid var(--line, #e4eaf2); border-radius:999px; background:color-mix(in srgb,var(--card, #fff) 94%,#f2f4f8); cursor:pointer; }
+.ng-admin-quick button:hover { color:var(--primary, #2f6bff); border-color:color-mix(in srgb,var(--primary, #2f6bff) 40%,transparent); background:color-mix(in srgb,var(--primary, #2f6bff) 8%,transparent); }
+.ng-admin-submit { min-height:42px; padding:0 22px; color:#fff; font-size:14px; font-weight:900; border:1px solid rgba(255,255,255,.48); border-radius:12px; background:linear-gradient(110deg,var(--primary, #2f6bff),var(--accent, #68a4ff)); box-shadow:0 8px 18px rgba(47,123,255,.35); cursor:pointer; }
+.ng-admin-error { display:none; margin:10px 0; padding:9px 12px; color:var(--danger, #e54861); font-size:12px; font-weight:800; border:1px solid rgba(229,72,97,.28); border-radius:10px; background:rgba(229,72,97,.07); }
+.ng-admin-error.show { display:block; }
+.ng-admin-hint { color:var(--muted, #667085); font-size:12px; }
+.ng-admin-main { margin-top:14px; }
+@keyframes ngAdminFlash{0%{box-shadow:0 0 0 0 rgba(47,107,255,.42)}100%{box-shadow:0 0 0 10px rgba(47,107,255,0)}}
+.ng-admin-flash{animation:ngAdminFlash 1.2s ease-out;border-radius:14px}
+.ng-admin-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:12px; }
+.ng-admin-stat { padding:14px; border:1px solid rgba(255,255,255,.72); border-radius:16px; background:var(--card, #fff); }
+.ng-admin-stat strong { display:block; color:var(--text, #101828); font-size:22px; font-weight:900; }
+.ng-admin-stat span { color:var(--muted, #667085); font-size:12px; }
+.ng-admin-panel { margin-bottom:12px; padding:16px; border:1px solid rgba(255,255,255,.72); border-radius:16px; background:var(--ng-surface-decor),var(--card, #fff); }
+.ng-admin-panel h3 { margin:0 0 12px; color:var(--text, #101828); font-size:15px; font-weight:900; }
+.ng-admin-switches { display:flex; gap:10px; flex-wrap:wrap; }
+.ng-admin-switch { display:flex; gap:8px; align-items:center; padding:10px 14px; color:var(--text, #101828); font-size:13px; font-weight:800; border:1px solid rgba(47,123,255,.22); border-radius:12px; background:rgba(47,123,255,.04); cursor:pointer; }
+.ng-admin-rules { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+.ng-admin-rule { padding:10px 12px; border:1px solid rgba(47,123,255,.16); border-radius:12px; background:rgba(47,123,255,.04); }
+.ng-admin-rule strong { display:block; margin-bottom:6px; color:var(--text, #101828); font-size:13px; font-weight:900; }
+.ng-admin-rule label { display:flex; align-items:center; gap:6px; margin-top:5px; color:var(--muted, #667085); font-size:12px; }
+.ng-admin-rule input { width:80px; min-height:30px; padding:0 8px; border:1px solid rgba(47,123,255,.24); border-radius:8px; background:#fff; }
+.ng-admin-search { display:grid; grid-template-columns:minmax(0,1fr) 92px; gap:8px; margin-bottom:10px; }
+.ng-admin-search input { min-height:44px; padding:0 14px; border:1px solid rgba(47,123,255,.24); border-radius:12px; background:#fff; }
+.ng-admin-search button { min-height:44px; padding:0 12px; border:1px solid var(--member-admin-accent); border-radius:12px; font:inherit; font-size:14px; font-weight:800; color:var(--ng-on-accent,#fff); background:var(--member-admin-accent); cursor:pointer; }
+.ng-admin-table { width:100%; border-collapse:collapse; font-size:13px; }
+.ng-admin-table th, .ng-admin-table td { padding:9px 8px; text-align:left; border-bottom:1px solid var(--line, #e4eaf2); }
+.ng-admin-table th { color:var(--muted, #667085); font-size:12px; font-weight:800; }
+.ng-admin-table td { color:var(--text, #101828); }
+.ng-admin-status-btn { min-height:30px; padding:0 12px; color:#fff; font-size:12px; font-weight:900; border-radius:8px; background:linear-gradient(110deg,var(--primary, #2f6bff),var(--accent, #68a4ff)); cursor:pointer; }
+.ng-admin-status-btn.is-disable { background:linear-gradient(110deg,#e54861,#ff7a90); }
+.ng-admin-actions { margin-bottom:10px; }
+.ng-admin-tag { display:inline-block; padding:2px 10px; color:#fff; font-size:11px; font-weight:900; border-radius:999px; background:linear-gradient(110deg,var(--primary, #2f6bff),var(--accent, #68a4ff)); }
+.ng-admin-tag.t-closed { background:linear-gradient(110deg,#dc7b14,#ffb000); }
+.ng-admin-tag.t-drawn { background:linear-gradient(110deg,#12a06a,#38c98a); }
+.ng-admin-tag.t-failed { background:linear-gradient(110deg,#e54861,#ff7a90); }
+.ng-reward-group{margin:18px 0;padding:16px;border:1px solid var(--border,#dce5f2);border-radius:16px;background:var(--ng-surface-decor),color-mix(in srgb,var(--card,#fff) 94%,var(--primary,#3575f6) 6%)}
+.ng-reward-group-head,.ng-reward-position,.ng-admin-row-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}.ng-reward-group h4{margin:0;font-size:17px}.ng-reward-slots{display:grid;gap:12px;margin-top:12px}.ng-reward-slot{display:grid;grid-template-columns:minmax(100px,.7fr) repeat(4,minmax(150px,1fr));gap:10px;align-items:end;padding:12px;border:1px solid var(--border,#dce5f2);border-radius:14px;background:var(--card,#fff)}
+.ng-reward-slot label{display:grid;gap:6px;color:var(--muted,#6d7890);font-size:13px}.ng-reward-slot input,.ng-reward-slot select{min-width:0;width:100%;padding:10px 12px;border:1px solid var(--border,#dce5f2);border-radius:10px;background:var(--card,#fff);color:var(--text,#172033);font:inherit}.ng-reward-choice{display:grid;gap:7px;min-width:0;padding:9px;border:1px solid var(--member-admin-line,var(--border,#dce5f2));border-radius:11px;background:var(--member-admin-surface-soft,var(--card,#fff))}.ng-reward-choice[data-active="false"] .ng-reward-value{opacity:.62}.ng-reward-slot .ng-reward-type{display:flex;align-items:center;gap:7px;color:var(--member-admin-text,var(--text,#172033));font-weight:700;cursor:pointer}.ng-reward-slot .ng-reward-type input[type="checkbox"]{flex:none;width:16px;height:16px;margin:0;padding:0;border-radius:4px;accent-color:var(--member-admin-accent,var(--primary,#3575f6));cursor:pointer}.ng-reward-slot [data-reward-field]:disabled{cursor:not-allowed}.ng-reward-remove{border:0;background:transparent;color:#d1435b;cursor:pointer}.ng-admin-save-state{color:var(--muted,#6d7890);font-size:13px}.ng-admin-table-wrap{overflow:auto}.ng-admin-link{padding:0;border:0;background:transparent;color:var(--primary,#3575f6);font:inherit;font-weight:700;cursor:pointer}.ng-admin-review-note{display:block;max-width:220px;margin-top:5px;color:#b45309}.ng-admin-row-actions{justify-content:flex-start;flex-wrap:wrap}
+@media(max-width:900px){.ng-reward-slot{grid-template-columns:1fr 1fr}.ng-reward-position{grid-column:1/-1}}
+@media(max-width:560px){.ng-reward-slot{grid-template-columns:1fr}.ng-reward-position{grid-column:auto}.ng-reward-group{padding:12px}}
+
+/* Configurable user identity system. */
+.ng-admin-panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.ng-admin-panel-head h3,.ng-admin-panel-head h4{margin:0 0 4px}.ng-admin-panel-head .ng-admin-hint{margin:0}.ng-admin-identity-panel{overflow:hidden}.ng-identity-rule-editor,.ng-identity-config-group{margin-top:14px;padding:14px;border:1px solid var(--line,#dce5f2);border-radius:15px;background:color-mix(in srgb,var(--card,#fff) 96%,var(--primary,#3575f6) 4%)}.ng-identity-rule-editor h4,.ng-identity-config-group h4{margin:0 0 12px;color:var(--text,#172033)}.ng-identity-rule-grid{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:10px}.ng-identity-rule-grid label,.ng-identity-config-fields label,.ng-admin-member-identity-grid>label{display:grid;gap:5px;color:var(--muted,#667085);font-size:11px;font-weight:800}.ng-identity-rule-grid input,.ng-identity-rule-grid textarea,.ng-identity-config-fields input,.ng-identity-config-fields select,.ng-admin-member-identity-grid input,.ng-admin-member-identity-grid select,.ng-admin-member-identity-grid textarea{box-sizing:border-box;width:100%;min-width:0;min-height:38px;padding:7px 9px;border:1px solid var(--line,#dce5f2);border-radius:9px;color:var(--text,#172033);background:var(--card,#fff);font:inherit}.ng-identity-rule-grid textarea,.ng-admin-member-identity-grid textarea{resize:vertical;line-height:1.5}.ng-rule-titles{grid-column:1/-1}.ng-identity-config-list{display:grid;gap:10px}.ng-identity-config-row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;padding:12px;border:1px solid var(--line,#dce5f2);border-radius:13px;background:var(--ng-surface-decor),var(--card,#fff)}.ng-identity-config-preview{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center}.ng-identity-config-preview .ng-identity-frame{width:62px;height:62px}.ng-identity-config-preview strong{max-width:100%;overflow:hidden;color:var(--text,#172033);font-size:12px;text-overflow:ellipsis}.ng-identity-config-preview>span:last-child:not(.ng-identity-badge){color:var(--muted,#667085);font-size:10px}.ng-identity-config-fields{display:grid;grid-template-columns:repeat(5,minmax(100px,1fr));gap:9px}.ng-identity-config-fields input[type="color"]{height:38px;padding:3px}.ng-identity-config-fields .ng-admin-check{display:flex;align-items:center;gap:7px;align-self:end;min-height:38px}.ng-identity-config-fields .ng-admin-check input{width:16px;min-height:16px}.ng-frame-asset-tools{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding-top:9px;border-top:1px dashed var(--line,#dce5f2)}.ng-frame-asset-tools label{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.ng-frame-asset-tools small{color:var(--muted,#667085)}.ng-frame-asset-tools [role="status"]{margin-left:auto;color:var(--primary,#3575f6);font-size:12px}.ng-admin-status-btn.is-muted{background:var(--muted,#8792a6)}.ng-admin-member-vip{display:block;margin-top:3px;color:#d58212;font-weight:900}.ng-admin-table td>small{display:block;margin-top:3px;color:var(--muted,#667085)}
+.ng-admin-identity-dialog{width:min(720px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow:auto;border:1px solid var(--line,#dce5f2);border-radius:20px;color:var(--text,#172033);background:var(--ng-surface-decor),var(--card,#fff);box-shadow:0 28px 90px rgba(6,15,38,.34)}.ng-admin-identity-dialog::backdrop{background:rgba(4,10,25,.68);backdrop-filter:blur(7px)}.ng-admin-member-identity-form{display:grid;gap:15px;padding:18px}.ng-admin-member-identity-form>header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0 12px;border-bottom:1px solid var(--line,#dce5f2);background:var(--card,#fff)}.ng-admin-member-identity-form header strong,.ng-admin-member-identity-form header span{display:block}.ng-admin-member-identity-form header strong{font-size:18px}.ng-admin-member-identity-form header span{margin-top:3px;color:var(--muted,#667085);font-size:11px}.ng-admin-dialog-close{display:grid;width:42px;height:42px;padding:0;place-items:center;border:1px solid var(--line,#dce5f2);border-radius:13px;color:var(--text,#172033);background:var(--card,#fff);cursor:pointer}.ng-admin-member-preview{padding:13px;border:1px solid var(--line,#dce5f2);border-radius:15px;background:var(--ng-surface-decor),color-mix(in srgb,var(--primary,#3575f6) 6%,var(--card,#fff))}.ng-admin-member-preview .ng-identity-frame{width:66px;height:66px}.ng-admin-member-identity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.ng-admin-member-identity-grid .ng-admin-wide{grid-column:1/-1}.ng-admin-member-identity-grid fieldset{min-width:0;margin:0;padding:12px;border:1px solid var(--line,#dce5f2);border-radius:12px}.ng-admin-member-identity-grid legend{padding:0 6px;color:var(--muted,#667085);font-size:11px;font-weight:800}.ng-admin-badge-choices{display:flex;flex-wrap:wrap;gap:8px}.ng-admin-badge-choices label{display:inline-flex;align-items:center;gap:5px}.ng-admin-badge-choices input{width:15px;min-height:15px}.ng-admin-avatar-upload>span{font-weight:500}.ng-admin-member-identity-form>footer{display:flex;justify-content:flex-end;gap:9px}.ng-admin-dialog-loading{display:flex;min-height:260px;padding:24px;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:var(--muted,#667085)}
+@media(max-width:880px){.ng-identity-rule-grid{grid-template-columns:repeat(2,minmax(140px,1fr))}.ng-identity-config-fields{grid-template-columns:repeat(3,minmax(100px,1fr))}}
+@media(max-width:620px){.ng-admin-panel-head{align-items:stretch;flex-direction:column}.ng-admin-panel-head>.ng-admin-submit,.ng-admin-panel-head>.ng-admin-status-btn{width:100%}.ng-identity-rule-grid,.ng-identity-config-fields,.ng-admin-member-identity-grid{grid-template-columns:1fr 1fr}.ng-identity-config-row{grid-template-columns:1fr}.ng-identity-config-preview{flex-direction:row;justify-content:flex-start;text-align:left}.ng-frame-asset-tools{flex-wrap:wrap}.ng-frame-asset-tools [role="status"]{width:100%;margin:0}.ng-admin-member-preview .ng-identity-name{max-width:11ch}}
+@media(max-width:430px){.ng-identity-rule-grid,.ng-identity-config-fields,.ng-admin-member-identity-grid{grid-template-columns:1fr}.ng-rule-titles,.ng-admin-member-identity-grid .ng-admin-wide{grid-column:auto}.ng-admin-badge-choices{align-items:flex-start;flex-direction:column}}
+
+/* Keep the identity editor aligned with every other close control. */
+.ng-admin-dialog-close{width:44px;height:44px;min-width:44px;min-height:44px;border:1px solid var(--ng-shell-card-border,var(--ng-line,#d6dfed));border-radius:14px;color:var(--ng-shell-text,var(--ng-ink,#17233b));background:var(--ng-shell-surface-strong,var(--ng-panel-solid,#fff));box-shadow:0 7px 18px color-mix(in srgb,var(--ng-shell-text,var(--ng-ink,#17233b)) 12%,transparent);font-size:0;line-height:0}
+.ng-admin-dialog-close:hover{border-color:var(--ng-shell-primary,var(--ng-accent,#5e6fff));background:color-mix(in srgb,var(--ng-shell-surface-strong,var(--ng-panel-solid,#fff)) 80%,var(--ng-shell-primary,var(--ng-accent,#5e6fff)) 20%);box-shadow:0 10px 22px color-mix(in srgb,var(--ng-shell-text,var(--ng-ink,#17233b)) 14%,transparent);transform:translateY(-1px)}
+.ng-admin-dialog-close:active{transform:scale(.96)}
+.ng-admin-member-identity-form>header{width:100%;max-width:none;margin:0;overflow:visible;border:0;border-bottom:1px solid var(--ng-shell-card-border,var(--line,#dce5f2));border-radius:0;box-shadow:none}
+.ng-admin-member-identity-form>header::before{content:none!important;display:none!important}
+
+/* The member console uses the same 7-theme x light/dark token contract as the
+   public member pages. These semantic aliases remove the former light-only
+   fields and keep the identity editor visually aligned with the active site. */
+:root{
+  --member-admin-page:var(--ng-page,var(--page-bg,#f4f7fb));
+  --member-admin-surface:var(--ng-surface-strong,var(--card,#fff));
+  --member-admin-surface-soft:color-mix(in srgb,var(--member-admin-surface) 94%,var(--ng-accent,#2f6bff) 6%);
+  --member-admin-text:var(--ng-ink,var(--text,#172033));
+  --member-admin-muted:var(--ng-muted,var(--muted,#667085));
+  --member-admin-line:var(--ng-line,var(--line,#dce5f2));
+  --member-admin-accent:var(--ng-accent,var(--primary,#2f6bff));
+  --member-admin-accent-2:var(--ng-accent-2,var(--accent,#68a4ff));
+  --member-admin-danger:var(--color-error,#b32943);
+  --member-admin-warning:var(--color-warning,#865c0a);
+  --member-admin-success:var(--color-success,#087557);
+  --member-admin-shadow:var(--ng-shadow,0 10px 30px rgba(16,24,40,.08));
+}
+body{color:var(--member-admin-text);background:var(--member-admin-page)}
+body::before{background:radial-gradient(circle at 92% 0,color-mix(in srgb,var(--member-admin-accent) 10%,transparent),transparent 34%),var(--member-admin-page)}
+.ng-admin-header{overflow:hidden;border-color:var(--member-admin-line);background:var(--ng-surface-decor),var(--member-admin-surface);box-shadow:var(--member-admin-shadow)}
+.ng-admin-header::before{content:none}
+.ng-admin-title,.ng-admin-panel h3,.ng-admin-rule strong,.ng-admin-stat strong,.ng-admin-table td,.ng-identity-rule-editor h4,.ng-identity-config-group h4,.ng-identity-config-preview strong{color:var(--member-admin-text)}
+.ng-admin-hint,.ng-admin-stat span,.ng-admin-rule label,.ng-admin-table th,.ng-reward-slot label,.ng-admin-save-state,.ng-identity-rule-grid label,.ng-identity-config-fields label,.ng-admin-member-identity-grid>label,.ng-frame-asset-tools small,.ng-admin-table td>small,.ng-admin-dialog-loading{color:var(--member-admin-muted)}
+.ng-admin-back,.ng-admin-link,.ng-frame-asset-tools [role="status"]{color:var(--member-admin-accent)}
+.ng-admin-back{border-color:color-mix(in srgb,var(--member-admin-accent) 28%,var(--member-admin-line));background:var(--member-admin-surface-soft)}
+.ng-admin-submit,.ng-admin-status-btn,.ng-admin-tag{color:var(--ng-on-accent,#fff);border-color:color-mix(in srgb,var(--member-admin-accent) 32%,var(--member-admin-line));background:var(--member-admin-accent);box-shadow:none}
+.ng-admin-panel,.ng-admin-stat,.ng-reward-slot,.ng-identity-config-row,.ng-admin-identity-dialog,.ng-admin-member-identity-form>header{border-color:var(--member-admin-line);background:var(--ng-surface-decor),var(--member-admin-surface);box-shadow:none}
+.ng-admin-panel,.ng-admin-stat{box-shadow:var(--member-admin-shadow)}
+.ng-admin-switch,.ng-admin-rule,.ng-reward-group,.ng-identity-rule-editor,.ng-identity-config-group,.ng-admin-member-preview{border-color:var(--member-admin-line);background:var(--ng-surface-decor),var(--member-admin-surface-soft)}
+.ng-admin-rule input,.ng-admin-search input,.ng-reward-slot input,.ng-reward-slot select,.ng-identity-rule-grid input,.ng-identity-rule-grid textarea,.ng-identity-config-fields input,.ng-identity-config-fields select,.ng-admin-member-identity-grid input,.ng-admin-member-identity-grid select,.ng-admin-member-identity-grid textarea{border-color:var(--member-admin-line);color:var(--member-admin-text);background:var(--member-admin-surface)}
+.ng-admin-table th,.ng-admin-table td,.ng-frame-asset-tools,.ng-admin-member-identity-form>header{border-color:var(--member-admin-line)}
+.ng-admin-error{border-color:color-mix(in srgb,var(--member-admin-danger) 32%,var(--member-admin-line));color:var(--member-admin-danger);background:color-mix(in srgb,var(--member-admin-danger) 9%,transparent)}
+.ng-admin-status-btn.is-disable,.ng-admin-tag.t-failed{background:var(--member-admin-danger)}
+.ng-admin-tag.t-closed{background:var(--member-admin-warning)}
+.ng-admin-tag.t-drawn{background:var(--member-admin-success)}
+.ng-reward-remove{color:var(--member-admin-danger)}
+.ng-admin-review-note{color:var(--member-admin-warning)}
+.ng-admin-dialog-close{border-color:var(--member-admin-line);background-color:var(--member-admin-surface);box-shadow:0 7px 18px color-mix(in srgb,var(--member-admin-text) 12%,transparent)}
+.ng-admin-identity-dialog{color:var(--member-admin-text);box-shadow:0 28px 80px color-mix(in srgb,var(--member-admin-text) 24%,transparent)}
+.ng-admin-identity-dialog::backdrop{background:color-mix(in srgb,var(--member-admin-text) 62%,transparent)}
+:where(.ng-admin-wrap button,.ng-admin-wrap input,.ng-admin-wrap select,.ng-admin-wrap textarea,.ng-admin-wrap a):focus-visible{outline:2px solid var(--member-admin-accent);outline-offset:2px}
+:where(.ng-admin-wrap input,.ng-admin-wrap select,.ng-admin-wrap textarea):focus{border-color:var(--member-admin-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--member-admin-accent) 14%,transparent);outline:0}
+@media(max-width:620px){.ng-admin-wrap{padding-inline:12px}.ng-admin-header-row{padding-inline:14px;flex-wrap:wrap}.ng-admin-nav{gap:2px}.ng-admin-navlink{padding:0 9px;font-size:12px}.ng-admin-quick{padding-inline:14px}.ng-admin-panel{padding:14px}.ng-admin-table{min-width:680px}.ng-admin-search{grid-template-columns:minmax(0,1fr) 76px}.ng-admin-submit{padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){.ng-admin-wrap *,.ng-admin-wrap *::before,.ng-admin-wrap *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Dense management layout: keep primary work visible and tuck infrequent
+   configuration behind native, keyboard-accessible disclosure controls. */
+.ng-admin-wrap{max-width:1360px}
+.ng-admin-main{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;align-items:start}
+.ng-admin-main>.ng-admin-cards{grid-column:1/-1;margin:0;grid-template-columns:repeat(6,minmax(0,1fr))}
+.ng-admin-main>.ng-admin-panel{min-width:0;margin:0;padding:14px;grid-column:1/-1}
+.ng-admin-main>.ng-admin-panel--switches{grid-column:span 7}
+.ng-admin-main>.ng-admin-panel--rules{grid-column:span 5}
+.ng-admin-main>:is(.ng-admin-panel--rewards-config,.ng-admin-identity-panel,.ng-admin-panel--issues,.ng-admin-panel--site-switches){grid-column:span 6}
+.ng-admin-main>details[open]{grid-column:1/-1}
+.ng-admin-stat{display:flex;min-width:0;min-height:64px;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+.ng-admin-stat span{order:-1;min-width:0;line-height:1.3}
+.ng-admin-stat strong{min-width:0;font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:right}
+.ng-admin-panel>h3{margin-bottom:10px}
+.ng-admin-panel>summary{display:flex;min-height:44px;align-items:center;gap:8px;list-style:none;cursor:pointer;color:var(--member-admin-text)}
+.ng-admin-panel>summary::-webkit-details-marker{display:none}
+.ng-admin-panel>summary strong{font-size:15px;font-weight:900}
+.ng-admin-panel>summary small{min-width:0;margin-left:auto;color:var(--member-admin-muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ng-admin-panel>summary::after{content:"";width:8px;height:8px;flex:none;margin-left:4px;border-right:2px solid var(--member-admin-muted);border-bottom:2px solid var(--member-admin-muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .16s ease}
+.ng-admin-panel[open]>summary{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--member-admin-line)}
+.ng-admin-panel[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.ng-admin-panel>summary:focus-visible{outline:2px solid var(--member-admin-accent);outline-offset:3px;border-radius:8px}
+.ng-admin-panel--rewards-config>.ng-admin-hint{margin:0 0 10px;line-height:1.55}
+.ng-admin-panel--reviews>.ng-admin-hint{margin:0 0 10px;line-height:1.5}
+.ng-admin-main .ng-admin-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}
+.ng-admin-main .ng-admin-submit{min-height:38px;padding-inline:14px;font-size:13px;box-shadow:none}
+.ng-admin-main .ng-admin-switch{min-height:38px;padding:7px 10px}
+.ng-admin-main .ng-reward-group{margin:10px 0;padding:12px}
+.ng-admin-main .ng-reward-slots{gap:8px;margin-top:8px}
+.ng-admin-main .ng-reward-slot{gap:8px;padding:9px}
+.ng-admin-main .ng-admin-panel-head{margin-bottom:10px}
+.ng-admin-main .ng-admin-panel-head .ng-admin-hint{line-height:1.5}
+.ng-admin-rule input[type="checkbox"]{width:18px;height:18px;min-height:18px;padding:0;flex:none}
+.ng-admin-feedback{grid-column:1/-1;flex-basis:100%;margin:8px 0 0;padding:10px 12px;border:1px solid var(--member-admin-line);border-radius:10px;color:var(--member-admin-muted);background:var(--member-admin-surface-soft);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.ng-admin-feedback[data-tone="error"]{color:var(--member-admin-danger);border-color:color-mix(in srgb,var(--member-admin-danger) 32%,var(--member-admin-line))}
+.ng-admin-feedback[data-tone="success"]{color:var(--member-admin-success)}
+.ng-admin-table .ng-admin-empty{padding:20px 12px;text-align:center;color:var(--member-admin-muted)}
+.ng-admin-table.is-empty{min-width:0}
+.ng-admin-table.is-empty thead{display:none}
+.ng-admin-wrap button:disabled{cursor:not-allowed;opacity:.6}
+.ng-admin-wrap [aria-busy="true"]{cursor:wait}
+@media(max-width:768px){.ng-admin-main :is(.ng-admin-submit,.ng-admin-status-btn,.ng-admin-back,.ng-admin-switch){min-height:44px}.ng-admin-wrap :is(input:not([type="checkbox"],[type="radio"],[type="color"],[type="hidden"]),select,textarea){min-height:44px;font-size:16px}.ng-admin-rule label:has(input[type="checkbox"]){min-height:44px}}
+@media(max-width:1100px){.ng-admin-main>.ng-admin-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.ng-admin-main>.ng-admin-panel{grid-column:1/-1}}
+@media(max-width:620px){.ng-admin-main{gap:9px}.ng-admin-main>.ng-admin-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ng-admin-main>.ng-admin-panel{padding:12px}.ng-admin-stat{min-height:58px;padding:8px 10px}.ng-admin-stat strong{font-size:17px}.ng-admin-stat span{font-size:11px}.ng-admin-panel>summary small{max-width:45%;font-size:10px}}

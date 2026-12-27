@@ -1,0 +1,200 @@
+.ng-lottery-hero { min-height: 230px; padding: 28px 20px; text-align: center; border: 1px solid var(--ng-shell-card-border); border-radius: 20px; background: var(--ng-shell-card-bg); }
+.ng-lottery-hero > .ng-community-state { border: 0; background: transparent; padding: 0; }
+.ng-lottery-date { color: var(--ng-shell-muted); font-size: 14px; }
+.ng-lottery-status { display: inline-block; margin-top: 14px; padding: 4px 12px; color: var(--ng-shell-text); font-size: 13px; font-weight: 650; border: 1px solid var(--ng-shell-primary); border-radius: 999px; background: var(--community-tint); }
+.ng-lottery-status.is-closed { border-color: #bd842c; }
+.ng-lottery-status.is-drawn { border-color: #279568; }
+.ng-lottery-status.is-failed { border-color: #c25664; }
+.ng-lottery-countdown { margin-top: 16px; color: var(--ng-shell-text); font-size: clamp(28px, 5vw, 36px); line-height: 1.3; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.ng-lottery-countdown small { display: block; margin-top: 6px; color: var(--ng-shell-muted); font-size: 13px; font-weight: 500; letter-spacing: 0; }
+.ng-lottery-join { margin-top: 20px; min-width: 180px; }
+.ng-lottery-tip { margin: 12px auto 0; max-width: 48ch; color: var(--ng-shell-muted); font-size: 13px; line-height: 1.7; }
+.ng-lottery-numbers { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+.ng-lottery-ball { display: inline-grid; width: 40px; height: 40px; place-items: center; color: var(--ng-shell-text); font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; border: 1px solid var(--ng-shell-primary); border-radius: 50%; background: var(--community-tint); }
+.ng-lottery-ball.is-hit { border: 2px solid #bd842c; text-decoration: underline; text-underline-offset: 3px; }
+.ng-lottery-ticket { padding: 16px; margin-bottom: 12px; border: 1px solid var(--ng-shell-card-border); border-radius: 14px; }
+.ng-lottery-ticket.is-message-target { scroll-margin-top:96px; outline:3px solid color-mix(in srgb,var(--ng-shell-primary) 34%,transparent); outline-offset:3px; background:color-mix(in srgb,var(--ng-shell-primary) 6%,var(--ng-shell-surface-strong)); }
+.ng-lottery-ticket:last-child { margin-bottom: 0; }
+.ng-lottery-ticket-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.ng-lottery-ticket-head strong { font-size: 14px; font-weight: 650; }
+.ng-lottery-ticket-head span, .ng-lottery-ticket-meta { color: var(--ng-shell-muted); font-size: 13px; }
+.ng-lottery-ticket .ng-lottery-numbers { justify-content: flex-start; margin-top: 0; }
+.ng-lottery-ticket .ng-lottery-ball { width: 34px; height: 34px; font-size: 14px; }
+.ng-lottery-ticket-meta { margin-top: 12px; }
+.ng-lottery-ticket-reward{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--ng-shell-card-border);color:var(--ng-shell-text);font-size:13px;font-weight:650;flex-wrap:wrap}
+.ng-lottery-ticket-reward button{min-height:38px}
+.ng-lottery-winner-row, .ng-lottery-history-row { display: grid; grid-template-columns: minmax(64px, auto) minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--ng-shell-card-border); font-size: 14px; }
+.ng-lottery-winner-row:last-child, .ng-lottery-history-row:last-child { border: 0; }
+.ng-lottery-winner-tier { font-weight: 650; }
+.ng-lottery-winner-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ng-lottery-winner-identity .ng-identity-frame{width:34px;height:34px}.ng-lottery-winner-identity .ng-identity-avatar{inset:var(--ng-avatar-inset);width:auto;height:auto;font-size:12px}.ng-lottery-winner-identity .ng-identity-name{font-size:13px}
+.ng-lottery-winner-nums, .ng-lottery-history-nums { font-variant-numeric: tabular-nums; font-weight: 650; }
+.ng-lottery-history-meta { color: var(--ng-shell-muted); font-size: 13px; }
+.ng-lottery-empty { padding: 20px; color: var(--ng-shell-muted); font-size: 14px; text-align: center; }
+.ng-lottery-rules ol { margin: 0; padding-left: 20px; color: var(--ng-shell-muted); font-size: 14px; line-height: 1.8; }
+.ng-lottery-rules li + li { margin-top: 8px; }
+@media (max-width: 600px) {
+  .ng-lottery-hero { padding: 24px 16px; }
+  .ng-lottery-date { font-size: 13px; }
+  .ng-lottery-winner-row, .ng-lottery-history-row { grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+  .ng-lottery-winner-nums, .ng-lottery-history-meta { grid-column: 2; }
+  .ng-lottery-numbers { gap: 6px; }
+  .ng-lottery-ball { width: 36px; height: 36px; font-size: 16px; }
+  .ng-lottery-rules ol { font-size: 13px; }
+}
+
+.ng-community-page .ng-lottery-daily-card {
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid var(--ng-shell-card-border);
+  border-radius: var(--community-radius);
+  background: var(--ng-shell-card-bg);
+}
+.ng-lottery-prizes-dialog {
+  box-sizing: border-box; width: min(760px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  margin: auto; padding: 26px; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--ng-shell-card-border); border-radius: 24px;
+  color: var(--ng-shell-text); background:var(--ng-surface-decor),var(--ng-shell-surface-strong); box-shadow: 0 24px 72px rgba(8, 18, 38, .25);
+}
+.ng-lottery-prizes-dialog::backdrop { background: rgba(8, 18, 38, .62); backdrop-filter: blur(5px); }
+.ng-lottery-prizes-dialog__head { display: flex; min-width: 0; margin-bottom: 18px; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.ng-lottery-prizes-dialog__head h2 { margin: 5px 0 0; color: var(--ng-shell-text); font-size: clamp(22px, 3vw, 28px); line-height: 1.3; }
+.ng-lottery-prizes-dialog__eyebrow { color: color-mix(in srgb, var(--ng-shell-accent) 70%, var(--ng-shell-primary)); font-size: 11px; font-weight: 800; letter-spacing: .14em; }
+.ng-lottery-prizes-dialog__close { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--ng-shell-text); background: var(--ng-shell-surface); font: inherit; font-size: 28px; line-height: 1; cursor: pointer; }
+.ng-lottery-prizes-dialog__close:focus-visible { outline: 2px solid var(--ng-shell-primary); outline-offset: 3px; }
+.ng-community-page .ng-lottery-prizes { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.ng-community-page .ng-lottery-tasks { margin-top: 16px; }
+.ng-lottery-task-grid { display: grid; gap: 14px; }
+.ng-lottery-task-card { min-width: 0; padding: 20px; border: 1px solid var(--ng-shell-card-border); border-radius: var(--community-radius); background: var(--ng-shell-card-bg); }
+.ng-lottery-task-card h4 { margin: 0; color: var(--ng-shell-text); font-size: 17px; line-height: 1.45; }
+.ng-lottery-task-copy,
+.ng-lottery-task-message { margin: 0; color: var(--ng-shell-muted); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.ng-lottery-task-message { margin-top: 10px; }
+.ng-lottery-task-message:empty { display: none; }
+.ng-lottery-task-actions { display: flex; margin-top: 14px; }
+.ng-community-page .ng-lottery-task-actions .ng-community-button { width: 100%; }
+.ng-lottery-task-milestones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.ng-lottery-task-milestone { display: flex; min-width: 0; min-height: 104px; padding: 12px; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 1px solid var(--ng-shell-card-border); border-radius: 14px; background: var(--ng-shell-surface); text-align: center; }
+.ng-lottery-task-milestone strong { color: var(--ng-shell-text); font-size: 16px; }
+.ng-lottery-task-milestone small,
+.ng-lottery-task-remaining { color: var(--ng-shell-muted); font-size: 12px; }
+.ng-lottery-task-done { color: var(--ng-shell-text); font-size: 12px; font-weight: 650; }
+.ng-community-page .ng-lottery-task-milestone .ng-community-button { min-height: 32px; margin-top: 5px; padding: 5px 12px; font-size: 12px; }
+.ng-lottery-card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.ng-community-page .ng-lottery-wrap .ng-lottery-card-heading h3 { margin: 0; color: var(--ng-shell-text); font-size: 18px; line-height: 1.4; }
+.ng-lottery-card-eyebrow { display: block; margin-bottom: 4px; color: var(--ng-shell-muted); font-size: 12px; font-weight: 650; }
+.ng-lottery-card-count,
+.ng-lottery-card-meta { flex: 0 0 auto; color: var(--ng-shell-muted); font-size: 12px; font-weight: 650; }
+.ng-lottery-card-count { padding: 5px 10px; border-radius: 999px; background:var(--ng-surface-decor),color-mix(in srgb, var(--ng-shell-primary) 10%, var(--ng-shell-surface-strong)); }
+.ng-lottery-daily-card progress { display: block; width: 100%; height: 8px; margin: 0 0 10px; overflow: hidden; appearance: none; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--ng-shell-primary) 12%, var(--ng-shell-surface)); accent-color: var(--ng-shell-primary); }
+.ng-lottery-daily-card progress[hidden] { display: none; }
+.ng-lottery-daily-card progress::-webkit-progress-bar { border-radius: 999px; background: color-mix(in srgb, var(--ng-shell-primary) 12%, var(--ng-shell-surface)); }
+.ng-lottery-daily-card progress::-webkit-progress-value { border-radius: 999px; background: var(--ng-shell-primary); }
+.ng-lottery-daily-card progress::-moz-progress-bar { border-radius: 999px; background: var(--ng-shell-primary); }
+.ng-lottery-task-card progress { display: block; width: 100%; height: 8px; margin: 0 0 10px; overflow: hidden; appearance: none; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--ng-shell-primary) 12%, var(--ng-shell-surface)); accent-color: var(--ng-shell-primary); }
+.ng-lottery-task-card progress::-webkit-progress-bar { border-radius: 999px; background: color-mix(in srgb, var(--ng-shell-primary) 12%, var(--ng-shell-surface)); }
+.ng-lottery-task-card progress::-webkit-progress-value { border-radius: 999px; background: var(--ng-shell-primary); }
+.ng-lottery-task-card progress::-moz-progress-bar { border-radius: 999px; background: var(--ng-shell-primary); }
+.ng-lottery-card-status,
+.ng-lottery-card-note { margin: 0; color: var(--ng-shell-muted); font-size: 13px; line-height: 1.6; }
+.ng-community-page .ng-lottery-daily-action { min-width: 220px; margin-top: 16px; }
+.ng-lottery-card-note { margin-top: 12px; }
+.ng-lottery-prize-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ng-lottery-prize-card { display: flex; min-width: 0; min-height: 170px; padding: 18px 14px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--ng-shell-card-border); border-radius: 16px; background:var(--ng-surface-decor),var(--ng-shell-surface); text-align: center; }
+.ng-lottery-prize-mark { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid color-mix(in srgb, var(--ng-shell-primary) 24%, var(--ng-shell-card-border)); border-radius: 50%; color: var(--ng-shell-text); background: color-mix(in srgb, var(--ng-shell-primary) 10%, var(--ng-shell-surface-strong)); font-size: 18px; font-weight: 750; }
+.ng-lottery-prize-card strong { color: var(--ng-shell-text); font-size: 15px; }
+.ng-lottery-prize-summary { color: var(--ng-shell-text); font-size: 14px; font-weight: 650; overflow-wrap: anywhere; }
+.ng-lottery-prize-card small { color: var(--ng-shell-muted); font-size: 12px; }
+.ng-lottery-winner-row,
+.ng-lottery-history-row { margin-bottom: 10px; padding: 14px; border: 1px solid var(--ng-shell-card-border); border-radius: 14px; background:var(--ng-surface-decor),var(--ng-shell-surface); }
+.ng-lottery-winner-row:last-child,
+.ng-lottery-history-row:last-child { margin-bottom: 0; border: 1px solid var(--ng-shell-card-border); }
+.ng-lottery-winner-row { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; }
+.ng-lottery-winner-tier { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; color: var(--ng-shell-text); background: color-mix(in srgb, var(--ng-shell-primary) 13%, var(--ng-shell-surface-strong)); text-align: center; }
+.ng-lottery-winner-main { min-width: 0; }
+.ng-lottery-winner-name { display: flex; min-width: 0; align-items: center; color: var(--ng-shell-text); font-weight: 650; }
+.ng-lottery-winner-main small { display: block; margin-top: 3px; color: var(--ng-shell-muted); font-size: 12px; overflow-wrap: anywhere; }
+.ng-lottery-winner-award { color: var(--ng-shell-text); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.ng-lottery-history-row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; }
+.ng-lottery-history-date { color: var(--ng-shell-muted); font-variant-numeric: tabular-nums; }
+.ng-lottery-history-nums { color: var(--ng-shell-text); letter-spacing: .03em; }
+.ng-community-page .ng-lottery-history-toggle { display: flex; width: 100%; margin-top: 14px; }
+.ng-community-page .ng-lottery-history-toggle[hidden] { display: none; }
+@media (max-width: 640px) {
+  .ng-lottery-prize-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ng-community-page .ng-lottery-daily-card,
+  .ng-lottery-task-card { padding: 16px; }
+  .ng-lottery-prizes-dialog { padding: 18px 15px; border-radius: 18px; }
+  .ng-lottery-history-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .ng-lottery-history-meta { grid-column: 1 / -1; }
+}
+@media (max-width: 430px) {
+  .ng-community-page .ng-lottery-daily-action { width: 100%; min-width: 0; }
+  .ng-lottery-prize-grid { grid-template-columns: minmax(0, 1fr); }
+  .ng-lottery-prize-card { min-height: 120px; }
+  .ng-lottery-task-milestones { grid-template-columns: minmax(0, 1fr); }
+  .ng-lottery-task-milestone { min-height: 82px; }
+  .ng-lottery-winner-row { grid-template-columns: 36px minmax(0, 1fr); gap: 8px; }
+  .ng-lottery-winner-tier { width: 36px; height: 36px; }
+  .ng-lottery-winner-award { grid-column: 2; }
+  .ng-lottery-history-row { gap: 6px 10px; }
+  .ng-lottery-history-nums { font-size: 12px; }
+}
+
+/* Keep daily actions prominent; secondary records and rules use the width
+   available instead of extending the page one full card at a time. */
+.ng-community-page .ng-lottery-daily-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 18px;
+  padding: 16px 20px;
+}
+.ng-lottery-daily-card .ng-lottery-card-heading { grid-column: 1; margin-bottom: 8px; }
+.ng-lottery-daily-card .ng-lottery-card-status { grid-column: 1; }
+.ng-lottery-daily-card progress { grid-column: 1; }
+.ng-community-page .ng-lottery-daily-action { grid-column: 2; grid-row: 1 / span 3; min-width: 170px; margin: 0; }
+.ng-lottery-task-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.ng-lottery-task-card { height: 100%; }
+.ng-lottery-task-milestone { min-height: 84px; padding: 8px; }
+.ng-lottery-records { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; gap: 16px; margin-top: 16px; }
+.ng-community-page .ng-lottery-records > :is(.ng-lottery-winners, .ng-lottery-history) { min-width: 0; margin-top: 0; }
+.ng-lottery-records .ng-lottery-history-row { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; padding: 10px 12px; }
+.ng-lottery-records .ng-lottery-history-meta { grid-column: 1 / -1; }
+.ng-lottery-records .ng-lottery-winner-row { padding: 10px 12px; }
+.ng-lottery-history-details summary { position: relative; display: flex; min-height: 44px; margin: 0; padding-right: 24px; align-items: center; justify-content: space-between; gap: 12px; color: var(--ng-shell-text); cursor: pointer; list-style: none; }
+.ng-lottery-history-details summary::-webkit-details-marker { display: none; }
+.ng-lottery-history-details summary::after { content: '›'; position: absolute; right: 2px; color: var(--ng-shell-primary); font-size: 22px; line-height: 1; }
+.ng-lottery-history-details[open] summary::after { transform: rotate(90deg); }
+.ng-lottery-history-details summary:focus-visible { outline: 2px solid var(--ng-shell-primary); outline-offset: 3px; border-radius: 10px; }
+.ng-lottery-history-details[open] summary { margin-bottom: 12px; }
+.ng-community-page .ng-lottery-my .ng-lottery-login-tip { flex-direction: row; justify-content: space-between; gap: 12px; padding: 0; text-align: left; }
+.ng-community-page .ng-lottery-my .ng-lottery-login-tip button { flex: none; }
+html body.ng-community-page details.ng-lottery-rules { padding: 0; }
+.ng-lottery-rules summary { display: flex; min-height: 52px; padding: 12px 20px; align-items: center; justify-content: space-between; gap: 12px; color: var(--ng-shell-text); font-size: 15px; font-weight: 700; cursor: pointer; list-style: none; }
+.ng-lottery-rules summary::-webkit-details-marker { display: none; }
+.ng-lottery-rules summary::after { content: '查看完整规则 ›'; color: var(--ng-shell-primary); font-size: 12px; font-weight: 650; white-space: nowrap; }
+.ng-lottery-rules[open] summary::after { content: '收起规则 ⌃'; }
+.ng-lottery-rules summary:focus-visible { outline: 2px solid var(--ng-shell-primary); outline-offset: -4px; border-radius: var(--community-radius); }
+.ng-lottery-rules ol { padding: 0 20px 18px 40px; }
+@media (max-width: 900px) {
+  .ng-lottery-task-grid { grid-template-columns: minmax(0, 1fr); }
+  .ng-lottery-records { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .ng-lottery-hero { min-height: 180px; padding: 18px 14px; }
+  .ng-lottery-countdown { margin-top: 10px; }
+  .ng-lottery-join { margin-top: 12px; }
+  .ng-community-page .ng-lottery-daily-card { grid-template-columns: minmax(0, 1fr); padding: 15px; }
+  .ng-community-page .ng-lottery-daily-action { grid-column: 1; grid-row: auto; width: 100%; min-width: 0; margin-top: 12px; }
+  .ng-lottery-task-milestones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ng-lottery-task-milestone { min-height: 80px; }
+  .ng-lottery-rules summary { padding-inline: 16px; }
+  .ng-lottery-rules ol { padding: 0 16px 16px 36px; }
+}
+@media (max-width: 430px) {
+  .ng-lottery-prize-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ng-lottery-prize-card { min-height: 132px; padding: 12px 8px; }
+  .ng-lottery-task-milestones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ng-lottery-task-milestone { min-height: 80px; }
+  .ng-lottery-task-milestone:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 54px; flex-direction: row; justify-content: space-between; }
+}

@@ -1,0 +1,16 @@
+#ng-profile-content{display:grid;gap:14px}
+#ng-profile-content>.ng-profile-dialog__profile{overflow:hidden;border:1px solid var(--ng-shell-card-border);border-radius:22px;box-shadow:var(--ng-shell-card-shadow,0 14px 32px rgba(12,28,68,.1))}
+#ng-profile-content>.ng-profile-dialog__content{padding:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+#ng-profile-content .ng-profile-dialog__level-card,#ng-profile-content .ng-profile-dialog__privacy{grid-column:1 / -1}
+#ng-profile-content .ng-profile-dialog__identity{padding-bottom:22px}
+#ng-profile-content .ng-profile-dialog__identity .ng-identity-frame{width:82px;height:82px}
+#ng-profile-content .ng-profile-dialog__section>header{position:static!important;display:flex!important;min-height:0!important;margin:0 0 13px!important;padding:0!important;align-items:center!important;justify-content:space-between!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important}
+@media(max-width:680px){#ng-profile-content>.ng-profile-dialog__content{grid-template-columns:1fr}#ng-profile-content .ng-profile-dialog__level-card,#ng-profile-content .ng-profile-dialog__privacy{grid-column:auto}#ng-profile-content .ng-profile-dialog__identity .ng-identity-frame{width:70px;height:70px}}
+/* Short profile sections can share a row on medium phones and tablets. */
+@media(min-width:480px) and (max-width:680px){
+  #ng-profile-content>.ng-profile-dialog__content{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #ng-profile-content .ng-profile-dialog__level-card,
+  #ng-profile-content .ng-profile-dialog__privacy,
+  #ng-profile-content .ng-profile-dialog__section--identity,
+  #ng-profile-content .ng-profile-dialog__section--posts{grid-column:1/-1}
+}

@@ -1,0 +1,9 @@
+.ng-device-dialog{width:min(440px,calc(100vw - 32px));box-sizing:border-box;border:1px solid var(--border,#dce2ed);border-radius:20px;padding:28px;background:var(--panel-bg,#fff);color:var(--text,#20304a);box-shadow:0 24px 80px #14233b33;font:inherit}
+.ng-device-dialog::backdrop{background:#101a2f80}
+.ng-device-dialog h2{font-size:21px;margin:0 0 12px}.ng-device-dialog p{font-size:14px;line-height:1.7;margin:12px 0}
+.ng-device-dialog label{display:block;font-size:14px;margin:18px 0}.ng-device-dialog [hidden]{display:none}
+.ng-device-dialog input{display:block;box-sizing:border-box;width:100%;margin-top:8px;border:1px solid var(--border,#ccd5e4);border-radius:10px;padding:12px;font:inherit;background:var(--input-bg,#fff);color:inherit}
+.ng-device-dialog input:focus-visible,.ng-device-dialog button:focus-visible{outline:3px solid #5b8fff80;outline-offset:2px}
+.ng-device-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.ng-device-actions button{border:1px solid #d4dbea;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;background:#f4f6fb;color:#273953}
+.ng-device-actions button[type=submit]{border-color:#3268ef;background:#3268ef;color:#fff}.ng-device-actions button:disabled{cursor:wait;opacity:.65}
+html[data-theme=dark] .ng-device-dialog{background:var(--panel-bg,#18243a);color:var(--text,#e7edfa)}html[data-theme=dark] .ng-device-dialog input{background:var(--input-bg,#101c31);border-color:#41516d}html[data-theme=dark] .ng-device-actions button{background:#25344f;color:#e7edfa;border-color:#41516d}

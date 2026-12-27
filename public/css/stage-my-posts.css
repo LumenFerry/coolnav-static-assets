@@ -1,0 +1,11 @@
+/* 大舞台我的投稿（作用域 .stage-my-*） */
+.stage-my-posts { margin-top:12px; padding:10px 12px; border:1px dashed rgba(47,123,255,.3); border-radius:12px; background:rgba(47,123,255,.04); max-height:200px; overflow-y:auto; }
+.stage-my-posts-toggle { margin-top:8px; min-height:34px; padding:0 14px; color:var(--primary-strong,#2358d8); font-size:12px; font-weight:800; border:1px solid rgba(47,123,255,.28); border-radius:10px; background:var(--card,#fff); cursor:pointer; }
+.stage-my-post { display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 8px; padding:6px 0; border-bottom:1px dashed var(--line,#e4eaf2); }
+.stage-my-post:last-child { border-bottom:0; }
+.stage-my-post-status { padding:1px 8px; color:#fff; font-size:11px; font-weight:900; border-radius:999px; background:linear-gradient(110deg,#dc7b14,#ffb000); align-self:start; }
+.stage-my-post-status.st-approved { background:linear-gradient(110deg,#12a06a,#38c98a); }
+.stage-my-post-status.st-rejected { background:linear-gradient(110deg,#e54861,#ff7a90); }
+.stage-my-post-body { overflow:hidden; color:var(--text,#101828); font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
+.stage-my-post-meta { grid-column:2; color:var(--muted,#667085); font-size:11px; }
+.stage-my-posts-empty { margin:0; color:var(--muted,#667085); font-size:12px; text-align:center; }

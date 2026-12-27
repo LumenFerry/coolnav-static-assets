@@ -1,0 +1,127 @@
+/* 全站体验增强层：只补交互、安全区、溢出与空态兜底，不改动 12 套模板视觉设计 */
+:root {
+  --ng-exp-accent: var(--accent, var(--color-primary, #2476ef));
+  --ng-exp-surface: var(--card, var(--color-surface, #ffffff));
+  --ng-exp-text: var(--color-text, #1f2937);
+  --ng-exp-muted: var(--color-muted, #6b7280);
+  --ng-exp-border: var(--border, var(--color-border, rgba(127, 127, 127, .22)));
+}
+
+/* 1. 移动端横向溢出兜底，避免个别长链接、表格或图片撑破视口 */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+img, svg, video, canvas, iframe {
+  max-width: 100%;
+}
+img[src], video[src] {
+  height: auto;
+}
+pre, code, .ng-ellipsis-text {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.ng-page-title, .uk-card-title, .uk-heading-bullet, .ng-hub-section h1,
+.ng-hub-section h2, .ng-hub-section h3 {
+  overflow-wrap: anywhere;
+}
+
+/* 2. 触控与手势：消除移动端双击缩放延迟，降低灰块闪烁 */
+a, button, [role="button"], input, select, textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:not(:disabled), a[href], [role="button"] {
+  cursor: pointer;
+}
+
+/* 3. 键盘可达性：仅在使用键盘时显示清晰焦点 */
+:focus-visible {
+  outline: 2px solid var(--ng-exp-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* 4. 图片加载失败降级：避免破图图标与空洞 */
+img.ng-exp-broken {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+img.ng-exp-broken + figcaption::after,
+.ng-exp-img-fallback {
+  display: block;
+  color: var(--ng-exp-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* 5. 全局空态卡片（目录暂无内容时使用） */
+.ng-exp-empty {
+  margin: 20px auto;
+  padding: 32px 20px;
+  max-width: 520px;
+  text-align: center;
+  background: var(--ng-exp-surface);
+  border: 1px solid var(--ng-exp-border);
+  border-radius: 12px;
+  color: var(--ng-exp-muted);
+}
+.ng-exp-empty strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+  color: var(--ng-exp-text);
+}
+.ng-exp-empty p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ng-exp-empty-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.ng-exp-empty-actions a,
+.ng-exp-empty-actions button {
+  min-height: 36px;
+  padding: 7px 16px;
+  border: 1px solid var(--ng-exp-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ng-exp-text);
+  font-size: 13px;
+  text-decoration: none;
+}
+.ng-exp-empty-actions .ng-exp-empty-primary {
+  border-color: var(--ng-exp-accent);
+  background: var(--ng-exp-accent);
+  color: #fff;
+}
+
+/* 6. 旧版回顶按钮兼容隐藏（防止缓存旧脚本残留 DOM） */
+.ng-exp-top,
+.ng-scroll-top {
+  display: none !important;
+}
+
+/* 7. 页面隐藏时暂停装饰动画，降低后台标签页开销 */
+html.ng-exp-hidden *,
+html.ng-exp-hidden *::before,
+html.ng-exp-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+/* 7. 尊重系统「减少动态效果」偏好 */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.ng-exp-allow-motion) *,
+  html:not(.ng-exp-allow-motion) *::before,
+  html:not(.ng-exp-allow-motion) *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

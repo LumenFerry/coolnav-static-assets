@@ -1,0 +1,475 @@
+/* V12 catalog-list layout. The player itself is isolated in Shadow DOM. */
+.collector-catalog-panel[hidden] { display: none !important; }
+body.collector-catalog-mode #cardsScroll,
+body.collector-catalog-mode .lottery-inline-panel { display: none !important; }
+
+.collector-catalog-panel {
+  max-width: 100%;
+  color: #17243a;
+  font-family: system-ui, -apple-system, "PingFang SC", sans-serif;
+}
+
+.collector-catalog-shell {
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.collector-refresh-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 8;
+  width: 34%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--ng-accent, #2f6bff), var(--ng-accent-2, #62b7ff), transparent);
+  pointer-events: none;
+}
+
+.collector-refresh-notice {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, #e5484d 28%, transparent);
+  border-radius: 10px;
+  color: #b4232a;
+  background:var(--ng-surface-decor),var(--ng-surface-fill);
+  font-size: 12px;
+  text-align: center;
+}
+
+.collector-catalog-panel.is-refreshing .collector-results {
+  pointer-events: none;
+}
+
+.collector-toolbar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto;
+  gap: 10px;
+  padding: 18px 24px;
+  border-bottom: 1px solid #edf1f7;
+}
+.collector-category-filters {
+  position: relative;
+  display: block;
+  align-items: center;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+}
+.collector-category-list {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 9px 10px 10px;
+  scroll-padding-inline: 10px;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.collector-category-list::-webkit-scrollbar { display: none; }
+.collector-category-list .collector-category-tab {
+  --category-tint: #2f6bff;
+  --category-soft: #edf3ff;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: max-content;
+  min-height: 42px;
+  padding: 6px 11px 6px 7px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  color: #667085;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.collector-category-list .collector-category-tab:nth-child(5n + 2) { --category-tint: #7c5ce7; --category-soft: #f1edff; }
+.collector-category-list .collector-category-tab:nth-child(5n + 3) { --category-tint: #1677c8; --category-soft: #eaf6ff; }
+.collector-category-list .collector-category-tab:nth-child(5n + 4) { --category-tint: #0c9b74; --category-soft: #e8f8f2; }
+.collector-category-list .collector-category-tab:nth-child(5n + 5) { --category-tint: #e48a18; --category-soft: #fff5e5; }
+.collector-category-list .collector-category-tab:hover {
+  border-color: color-mix(in srgb, var(--category-tint) 18%, transparent);
+  color: var(--category-tint);
+  background: var(--category-soft);
+  transform: translateY(-1px);
+}
+.collector-category-list .collector-category-tab.is-active {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(125deg, var(--category-tint), color-mix(in srgb, var(--category-tint) 68%, #78a9ff));
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--category-tint) 24%, transparent);
+}
+html[data-theme="dark"] .collector-category-list .collector-category-tab { color: #9cafc8; }
+html[data-theme="dark"] .collector-category-list .collector-category-tab:hover { color: #fff; background: #182b48; }
+.collector-toolbar input,
+.collector-toolbar select {
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid #d3deed;
+  border-radius: 12px;
+  outline: 0;
+  background: #fbfdff;
+  color: #26364f;
+  font: inherit;
+}
+.collector-toolbar input:focus,
+.collector-toolbar select:focus { border-color: #6795f7; box-shadow: 0 0 0 3px rgba(37, 99, 235, .1); }
+.collector-toolbar button,
+.collector-age-actions button,
+.collector-empty button {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #5b91ff);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, .18);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.collector-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  padding: 22px 24px;
+}
+
+/* Standalone movie/adult routes use .ng-hub-shell, not the legacy .page-shell.
+   Match their category rail's theme gradient without changing form geometry or
+   the embedded/music controls that already have their own theme rules. */
+body.ng-catalog-page .collector-toolbar > button[type="submit"] {
+  color: var(--ng-on-accent, #fff);
+  border-color: var(--ng-button-edge, transparent);
+  background: var(--ng-button, linear-gradient(125deg, var(--ng-accent, var(--primary, #2f6bff)), var(--accent, #5492ef)));
+  box-shadow: var(--ng-button-shadow, 0 8px 18px rgba(37, 99, 235, .18));
+}
+body.ng-catalog-page .collector-toolbar > button[type="submit"]:focus-visible {
+  outline: 2px solid var(--ng-accent, #2563eb);
+  outline-offset: 3px;
+}
+.collector-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #e0e8f3;
+  border-radius: 16px;
+  background:var(--ng-surface-decor),var(--ng-surface-fill);
+  box-shadow: 0 7px 22px rgba(35, 59, 95, .07);
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.collector-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(35, 59, 95, .13); }
+.collector-cover {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: linear-gradient(145deg, #e7eef9, #f5f8fd);
+}
+.collector-cover img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.collector-cover.is-ready img { opacity: 1; }
+.collector-cover:not(.is-ready)::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 25px);
+  left: calc(50% - 18px);
+  width: 36px;
+  height: 28px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  color: var(--ng-muted, #8ca0bc);
+  opacity: .35;
+  background: repeating-linear-gradient(90deg, transparent 0 5px, currentColor 5px 8px, transparent 8px 12px) top / 100% 3px no-repeat;
+}
+.collector-cover:not(.is-ready)::after {
+  content: "封面加载中";
+  position: absolute;
+  top: calc(50% + 14px);
+  left: 0;
+  right: 0;
+  color: var(--ng-muted, #8ca0bc);
+  font-size: 12px;
+  text-align: center;
+}
+.collector-cover.is-empty::after { content: "暂无封面"; }
+.collector-remarks {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  max-width: calc(100% - 14px);
+  overflow: hidden;
+  padding: 4px 7px;
+  border-radius: 7px;
+  color: #fff;
+  background: rgba(15, 23, 42, .72);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.collector-card-copy { padding: 11px 12px 13px; }
+.collector-card-copy strong {
+  display: -webkit-box;
+  min-height: 2.8em;
+  overflow: hidden;
+  color: #17243a;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.collector-card-copy span { display: block; margin-top: 6px; overflow: hidden; color: #77849a; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+
+.collector-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 4px 24px 22px;
+}
+.collector-pagination button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #d0dced;
+  border-radius: 11px;
+  background: #fff;
+  color: #31527e;
+  font-weight: 700;
+  cursor: pointer;
+}
+.collector-pagination > button { min-width: 76px; }
+.collector-page-numbers { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.collector-page-summary { display: none; font-variant-numeric: tabular-nums; }
+.collector-pagination .collector-page-number.is-current {
+  border-color: transparent;
+  color: #fff;
+  background: var(--ng-button, linear-gradient(135deg, #2563eb, #5b91ff));
+}
+.collector-page-ellipsis { min-width: 20px; text-align: center; }
+.collector-page-jump { display: inline-flex; align-items: center; gap: 6px; }
+.collector-page-jump input {
+  width: 70px;
+  min-height: 44px;
+  box-sizing: border-box;
+  border: 1px solid #d0dced;
+  border-radius: 11px;
+  background: #fff;
+  color: #31527e;
+  text-align: center;
+}
+.collector-pagination button:disabled { opacity: .42; cursor: default; }
+.collector-pagination span { color: #6b7890; font-size: 13px; }
+
+.collector-empty,
+.collector-age-gate {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-height: 220px;
+  padding: 32px 24px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.collector-age-gate {
+  min-height: 190px;
+  gap: 8px;
+  padding: 24px 20px;
+}
+.collector-empty-icon,
+.collector-age-icon {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 20px;
+  color: #2563eb;
+  background: #eaf1ff;
+  font-size: 26px;
+  font-weight: 900;
+}
+.collector-empty-icon::before,
+.collector-empty-icon::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+}
+.collector-empty-icon { position: relative; }
+.collector-empty-icon::before {
+  width: 28px;
+  height: 22px;
+  border: 3px solid currentColor;
+  border-radius: 6px;
+}
+.collector-empty-icon::after {
+  width: 9px;
+  height: 9px;
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: rotate(-45deg);
+}
+.collector-empty-icon.is-error::before {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+.collector-empty-icon.is-error::after {
+  width: 3px;
+  height: 12px;
+  border: 0;
+  border-radius: 2px;
+  background: currentColor;
+  box-shadow: 0 15px 0 -0.5px currentColor;
+  transform: translateY(-4px);
+}
+.collector-empty h3,
+.collector-age-gate h3 { margin: 7px 0 0; font-size: 20px; }
+.collector-empty p,
+.collector-age-gate p { max-width: 560px; margin: 0; color: #6b7890; font-size: 13px; line-height: 1.8; }
+.collector-age-actions { display: flex; gap: 10px; margin-top: 7px; }
+.collector-age-actions .is-quiet { border: 1px solid #d6e0ee; color: #596a83; background: #fff; box-shadow: none; }
+
+@media (max-width: 900px) {
+  .collector-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .collector-catalog-panel { width: calc(100% - 16px); margin-top: 14px; }
+  .collector-toolbar { grid-template-columns: minmax(0, 1fr) auto; padding: 14px; }
+  .collector-category-list { gap: 5px; padding: 7px 8px 8px; scroll-padding-inline: 8px; }
+  .collector-category-list .collector-category-tab { gap: 5px; min-height: 40px; padding: 5px 9px 5px 5px; border-radius: 11px; font-size: 12px; }
+  .collector-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 14px; }
+  .collector-card { border-radius: 12px; }
+  .collector-card-copy { padding: 8px; }
+  .collector-card-copy strong { min-height: 2.7em; font-size: 13px; line-height: 1.35; }
+  .collector-card-copy span { font-size: 11px; }
+  .collector-age-gate { min-height: 0; padding: 20px 14px; }
+  .collector-age-icon { width: 58px; height: 58px; border-radius: 18px; font-size: 23px; }
+  .collector-pagination { gap: 7px; padding-inline: 10px; }
+  .collector-page-numbers { display: none; }
+  .collector-page-summary { display: block; min-width: 72px; text-align: center; }
+  .collector-page-jump { flex: 0 0 100%; justify-content: center; }
+}
+
+@media (max-width: 390px) {
+  .collector-grid { gap: 6px; padding: 10px; }
+  .collector-card-copy { padding: 7px 6px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collector-refresh-indicator { width: 100%; animation: none; opacity: .62; }
+}
+
+/* Standalone catalog owns one content edge. The results wrapper was introduced
+   after the legacy direct-child spacing rules; scope these fixes to these pages. */
+html body.ng-catalog-page.collector-catalog-mode .collector-catalog-panel {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html body.ng-catalog-page .collector-catalog-shell { position: relative; }
+html body.ng-catalog-page .collector-catalog-shell > :is(.collector-toolbar, .collector-results, .collector-category-filters) {
+  width: 100% !important;
+  margin-inline: 0 !important;
+}
+html[data-ui-theme] body.ng-catalog-page .collector-catalog-shell .collector-category-filters.ng-segmented {
+  width: 100% !important;
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  background: var(--ng-panel-solid, var(--ng-shell-page, #f5f7fb)) !important;
+  border-radius: 10px !important;
+  isolation: isolate;
+}
+html body.ng-catalog-page .collector-toolbar {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 0 0 16px;
+  border: 0;
+}
+html[data-ui-theme] body.ng-catalog-page.collector-catalog-mode .collector-toolbar :is(input, button) {
+  min-height: 44px;
+  border-radius: 12px !important;
+  font-size: 16px;
+}
+html body.ng-catalog-page .collector-toolbar button { padding-inline: 20px; font-size: 14px; box-shadow: none; }
+html body.ng-catalog-page .collector-grid {
+  gap: 12px !important;
+  padding: 0 0 20px !important;
+}
+html body.ng-catalog-page .collector-pagination { padding: 4px 0 12px; }
+html[data-ui-theme] body.ng-catalog-page.collector-catalog-mode .collector-card {
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+.collector-skeleton-card { pointer-events: none; }
+.collector-skeleton-card .collector-cover::before,
+.collector-skeleton-card .collector-cover::after { display: none; }
+.collector-skeleton-copy { height: 68px; margin: 0 12px; background: linear-gradient(var(--ng-line, #e0e8f3), var(--ng-line, #e0e8f3)) 0 14px / 80% 10px no-repeat, linear-gradient(var(--ng-line, #e0e8f3), var(--ng-line, #e0e8f3)) 0 34px / 55% 8px no-repeat; }
+
+@media (max-width: 620px) {
+  html body.ng-catalog-page .collector-page-heading { margin-bottom: 12px; }
+  html:root body.ng-catalog-page .collector-page-heading .collector-page-title {
+    margin: 8px 0 12px;
+    padding-bottom: 10px;
+    font-size: 22px;
+  }
+  html body.ng-catalog-page .collector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px !important; }
+  html body.ng-catalog-page .collector-card-copy { padding: 10px; }
+  html body.ng-catalog-page .collector-card-copy strong { font-size: 14px; line-height: 1.45; min-height: 2.9em; }
+  html body.ng-catalog-page .collector-card-copy span { margin-top: 4px; font-size: 12px; }
+  html body.ng-catalog-page .collector-pagination { column-gap: 12px; row-gap: 12px; }
+  html body.ng-catalog-page .collector-pagination > button { flex: 1 1 0; max-width: 160px; }
+  html body.ng-catalog-page .collector-pagination .collector-page-jump input { font-size: 16px; }
+}
+
+/* Final catalog rail contract. This block intentionally comes after the
+   standalone page spacing rules above so the four-column requirement wins over
+   legacy two-column mobile defaults. */
+html body.ng-catalog-page.collector-catalog-mode .collector-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: clamp(6px, 1.25vw, 14px) !important;
+}
+html body.ng-catalog-page.collector-catalog-mode .collector-card {
+  min-width: 0;
+  border-radius: 13px !important;
+}
+html body.ng-catalog-page.collector-catalog-mode .collector-card-copy {
+  min-width: 0;
+  padding: 10px !important;
+}
+html body.ng-catalog-page.collector-catalog-mode .collector-card-copy strong {
+  min-height: 2.7em;
+  font-size: clamp(11px, 1.15vw, 14px);
+  line-height: 1.35;
+}
+html body.ng-catalog-page.collector-catalog-mode .collector-card-copy span {
+  margin-top: 5px;
+  font-size: clamp(9px, .95vw, 11px);
+}
+@media (max-width: 620px) {
+  html body.ng-catalog-page.collector-catalog-mode .collector-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    padding: 0 0 18px !important;
+  }
+  html body.ng-catalog-page.collector-catalog-mode .collector-card-copy { padding: 7px 6px 8px !important; }
+  html body.ng-catalog-page.collector-catalog-mode .collector-card-copy strong { font-size: 12px; font-weight:650; line-height:1.45; min-height:2.9em; }
+  html body.ng-catalog-page.collector-catalog-mode .collector-card-copy span { font-size: 11px; line-height:1.5; overflow-wrap:anywhere; }
+}
+@media (max-width: 390px) {
+  html body.ng-catalog-page.collector-catalog-mode .collector-grid { gap: 6px !important; }
+  html body.ng-catalog-page.collector-catalog-mode .collector-card-copy { padding-inline: 5px !important; }
+}

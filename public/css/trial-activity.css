@@ -1,0 +1,5 @@
+.ng-trial-feed{flex:none;min-width:0;color:var(--ct-muted);font-size:11px}
+.ng-trial-feed header{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ng-trial-feed header span{margin-left:auto;overflow-wrap:anywhere}
+.ng-trial-feed button{min-height:36px;padding:4px 8px;border:1px solid var(--ct-border);border-radius:8px;color:inherit;background:transparent;font-size:11px}
+.ng-trial-feed button[hidden]{display:none}

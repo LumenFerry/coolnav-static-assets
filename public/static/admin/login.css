@@ -1,0 +1,4 @@
+.uk-min-height { min-height: 100vh; padding: 40px 16px; }
+.uk-border-round { border-radius: 10px; }
+.login-logo { width: 64px; height: 64px; display: flex !important; align-items: center; justify-content: center; }
+.login-captcha { width: 132px; height: 40px; cursor: pointer; object-fit: cover; }

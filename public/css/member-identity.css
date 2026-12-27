@@ -1,0 +1,303 @@
+.ng-identity {
+  display:inline-flex;
+  min-width:0;
+  max-width:100%;
+  align-items:center;
+  gap:10px;
+  color:var(--ng-shell-text,var(--text,#1d2943));
+  text-decoration:none;
+}
+.ng-identity[href]:hover .ng-identity-name { text-decoration:underline; text-underline-offset:3px; }
+.ng-identity:focus-visible { outline:2px solid var(--ng-shell-primary,var(--primary,#4a6def)); outline-offset:4px; border-radius:12px; }
+.ng-identity--avatar-only { width:max-content; }
+
+/* Keep the uploaded avatar below the transparent frame artwork everywhere.
+   The isolated stack prevents page-specific z-index rules from reversing it. */
+.ng-identity-frame {
+  --ng-frame-primary:#6f7cff;
+  --ng-frame-secondary:#6ce8ff;
+  --ng-avatar-inset:17%;
+  position:relative;
+  display:block;
+  width:52px;
+  height:52px;
+  flex:none;
+  isolation:isolate;
+  overflow:visible;
+  border-radius:50%;
+  contain:layout style;
+}
+.ng-identity-avatar {
+  position:absolute;
+  z-index:0;
+  inset:var(--ng-avatar-inset);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border:0;
+  border-radius:50%;
+  color:var(--ng-shell-text,var(--text,#1d2943));
+  background:color-mix(in srgb,var(--ng-frame-primary) 15%,var(--ng-shell-surface-strong,var(--card,#fff)));
+  box-shadow:0 3px 10px rgba(7,14,36,.18);
+  font-size:clamp(15px,42%,22px);
+  font-weight:900;
+  line-height:1;
+}
+.ng-identity-avatar img { display:block; width:100%; height:100%; border-radius:inherit; object-fit:cover; object-position:50% 50%; }
+.ng-identity-frame-art {
+  position:absolute;
+  z-index:4;
+  inset:0;
+  display:block;
+  pointer-events:none;
+}
+/* This is the global member-avatar stacking contract. Keep the selectors
+   stronger than surface-specific sizing rules so no page can put an uploaded
+   avatar above its transparent frame artwork. */
+.ng-identity-frame > .ng-identity-avatar[data-ng-layer="avatar"] { z-index:0!important; inset:var(--ng-avatar-inset)!important; }
+.ng-identity-frame > .ng-identity-frame-art[data-ng-layer="frame"] { z-index:4!important; }
+.ng-identity-frame-picture,.ng-identity-frame-art img { display:block; width:100%; height:100%; object-fit:contain; }
+.ng-identity-frame-picture {
+  position:absolute;
+  z-index:0;
+  inset:0;
+}
+.ng-identity-frame-art:empty::before,
+.ng-identity-frame-art:empty::after {
+  content:"";
+  position:absolute;
+  inset:7%;
+  border:2px solid var(--ng-frame-primary);
+  border-radius:50%;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--ng-frame-secondary) 42%,transparent),0 0 12px color-mix(in srgb,var(--ng-frame-primary) 48%,transparent),inset 0 0 7px color-mix(in srgb,var(--ng-frame-secondary) 42%,transparent);
+}
+.ng-identity-frame-art:empty::after {
+  inset:2%;
+  border-width:1px;
+  border-color:color-mix(in srgb,var(--ng-frame-secondary) 82%,white);
+  opacity:.78;
+}
+
+.ng-identity-details { display:flex; min-width:0; flex:1 1 auto; flex-direction:column; align-items:flex-start; gap:4px; }
+.ng-identity-name-row { display:flex; min-width:0; max-width:100%; align-items:center; gap:4px; overflow:hidden; }
+.ng-identity-name { overflow:hidden; max-width:min(17ch,42vw); flex:0 1 auto; color:inherit; font-size:15px; font-weight:900; text-overflow:ellipsis; white-space:nowrap; }
+.ng-identity-badge {
+  --ng-badge-primary:#6f7cff;
+  --ng-badge-secondary:#6ce8ff;
+  position:relative;
+  display:inline-grid;
+  width:22px;
+  height:22px;
+  min-width:22px;
+  place-items:center;
+  flex:none;
+  isolation:isolate;
+  vertical-align:middle;
+}
+.ng-identity-badge::before { content:""; position:absolute; z-index:0; inset:2px; border-radius:50%; background:radial-gradient(circle,color-mix(in srgb,var(--ng-badge-secondary) 64%,white),color-mix(in srgb,var(--ng-badge-primary) 38%,transparent) 55%,transparent 76%); filter:blur(3px); opacity:.55; transform:scale(.88); }
+.ng-identity-badge__art { position:relative; z-index:1; display:block; width:100%; height:100%; pointer-events:none; }
+.ng-identity-badge__art img { display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 1px 2px color-mix(in srgb,var(--ng-badge-primary) 48%,transparent)); }
+.ng-identity-badge__label { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.ng-identity-badge.is-labeled { display:inline-flex; width:auto; max-width:180px; height:auto; min-height:34px; padding:3px 10px 3px 4px; gap:6px; overflow:hidden; border:1px solid color-mix(in srgb,var(--ng-badge-primary) 52%,var(--ng-shell-card-border,rgba(120,138,180,.28))); border-radius:12px; color:var(--ng-shell-text,var(--text,#182337)); background:color-mix(in srgb,var(--ng-badge-primary) 8%,var(--ng-shell-surface-strong,var(--card,#fff))); box-shadow:0 4px 12px color-mix(in srgb,var(--ng-badge-primary) 13%,transparent); font-size:11px; font-weight:850; line-height:1; }
+.ng-identity-badge.is-labeled::before { inset:-60% auto -60% -42%; width:30%; border-radius:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,.78),transparent); filter:none; opacity:.52; transform:skewX(-18deg); }
+.ng-identity-badge.is-labeled .ng-identity-badge__art { width:27px; height:27px; flex:none; }
+.ng-identity-badge.is-labeled .ng-identity-badge__label { position:relative; z-index:2; width:auto; height:auto; margin:0; overflow:hidden; clip-path:none; max-width:130px; text-overflow:ellipsis; white-space:nowrap; }
+.ng-identity-badge--member,.ng-identity-badge--official { --ng-badge-primary:#237df0;--ng-badge-secondary:#67e5ff }.ng-identity-badge--vip { --ng-badge-primary:#235dd7;--ng-badge-secondary:#7ddfff }.ng-identity-badge--svip { --ng-badge-primary:#df6b18;--ng-badge-secondary:#ffd45b }.ng-identity-badge--admin { --ng-badge-primary:#b51f47;--ng-badge-secondary:#ff876d }.ng-identity-badge--creator { --ng-badge-primary:#8038c9;--ng-badge-secondary:#f26fff }.ng-identity-badge--agent { --ng-badge-primary:#15896d;--ng-badge-secondary:#5de7a7 }.ng-identity-badge--partner { --ng-badge-primary:#168fce;--ng-badge-secondary:#68e4ff }.ng-identity-badge--founder { --ng-badge-primary:#8d6114;--ng-badge-secondary:#ffe27a }.ng-identity-badge--event { --ng-badge-primary:#7f5be8;--ng-badge-secondary:#6ef2ea }.ng-identity-badge--special,.ng-identity-badge--achievement { --ng-badge-primary:#5947c6;--ng-badge-secondary:#72e8ff }
+.ng-identity-badge-overflow { display:inline-flex; min-width:20px; min-height:20px; padding:0 5px; align-items:center; justify-content:center; flex:none; border:1px solid var(--ng-shell-card-border,var(--line,rgba(118,138,190,.28))); border-radius:999px; color:var(--ng-shell-muted,var(--muted,#6c7890)); background:var(--ng-shell-surface,var(--card,#fff)); font-size:9px; font-weight:800; line-height:1; }
+.ng-level-icons { display:inline-flex; min-width:0; flex-wrap:wrap; align-items:center; gap:5px; }
+.ng-level-icons__group { display:inline-flex; align-items:center; gap:1px; }
+.ng-level-icons__group i { display:inline-grid; width:15px; height:15px; place-items:center; font-style:normal; filter:drop-shadow(0 1px 2px rgba(0,0,0,.22)); }
+.ng-level-icons__picture,.ng-level-icons__picture img { display:block; width:100%; height:100%; object-fit:contain; }
+.ng-level-icons__group--crown i { width:18px; }
+.ng-level-icons__group b { font-size:9px; }
+.ng-level-icons__group--crown { color:#ffc94f }.ng-level-icons__group--sun { color:#f0a83d }.ng-level-icons__group--star { color:#8ca6ff }
+
+/* Shared public-profile card. Identity links keep their real URL for new-tab
+   and no-script fallback, while ordinary clicks open this QQ-style card. */
+.ng-profile-dialog {
+  width:min(580px,calc(100vw - 24px));
+  max-width:none;
+  max-height:min(760px,calc(100dvh - 24px));
+  margin:auto;
+  padding:0;
+  overflow:hidden;
+  border:1px solid var(--ng-shell-card-border,var(--line,rgba(118,138,190,.28)));
+  border-radius:22px;
+  color:var(--ng-shell-text,var(--text,#182337));
+  background:var(--ng-surface-decor),var(--ng-shell-surface-strong,var(--ng-surface-strong,var(--card,#fff)));
+  box-shadow:0 26px 76px rgba(3,12,34,.3);
+  isolation:isolate;
+}
+.ng-profile-dialog::backdrop {
+  background:var(--ng-modal-overlay,rgba(3,8,24,.68));
+  -webkit-backdrop-filter:blur(9px) saturate(.9);
+  backdrop-filter:blur(9px) saturate(.9);
+}
+.ng-profile-dialog[open] { }
+.ng-profile-dialog__panel { max-height:min(760px,calc(100dvh - 24px)); overflow:auto; overscroll-behavior:contain; scrollbar-color:color-mix(in srgb,var(--ng-shell-primary,var(--primary,#5b6ff0)) 38%,transparent) transparent; scrollbar-gutter:stable; scrollbar-width:thin; background:var(--ng-surface-decor),var(--ng-shell-surface-strong,var(--ng-surface-strong,var(--card,#fff))); }
+.ng-profile-dialog__panel::-webkit-scrollbar { width:7px; }
+.ng-profile-dialog__panel::-webkit-scrollbar-track { background:transparent; }
+.ng-profile-dialog__panel::-webkit-scrollbar-thumb { border:2px solid transparent; border-radius:999px; background:color-mix(in srgb,var(--ng-shell-primary,var(--primary,#5b6ff0)) 38%,transparent); background-clip:padding-box; }
+.ng-profile-dialog__head {
+  position:sticky;
+  top:0;
+  z-index:8;
+  display:flex;
+  width:100%;
+  max-width:none;
+  min-height:68px;
+  margin:0;
+  padding:11px 14px 10px 18px;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  overflow:visible;
+  border:0;
+  border-bottom:1px solid color-mix(in srgb,var(--ng-shell-card-border,var(--line,#d7e0ef)) 74%,transparent);
+  border-radius:0;
+  background:var(--ng-surface-decor),color-mix(in srgb,var(--ng-shell-surface-strong,var(--ng-surface-strong,var(--card,#fff))) 96%,transparent);
+  box-shadow:0 5px 16px color-mix(in srgb,var(--ng-shell-text,#182337) 5%,transparent);
+  
+  
+}
+/* `public-ui.css` intentionally decorates the site's primary page header with
+   a `header::before` texture. Profile-dialog headers are semantic subheaders,
+   so that global decoration must not leak into this isolated modal surface. */
+.ng-profile-dialog :is(.ng-profile-dialog__head,.ng-profile-dialog__section > header)::before,
+.ng-profile-dialog :is(.ng-profile-dialog__head,.ng-profile-dialog__section > header)::after {
+  content:none!important;
+  display:none!important;
+}
+.ng-profile-dialog__head > div { display:grid; gap:2px; min-width:0; }
+.ng-profile-dialog__head strong { overflow:hidden; color:var(--ng-shell-text,var(--text,#182337)); font-size:18px; line-height:1.4; text-overflow:ellipsis; white-space:nowrap; }
+.ng-profile-dialog__head span { color:var(--ng-shell-muted,var(--muted,#71809a)); font-size:12px; }
+.ng-profile-dialog__close {
+  position:relative;
+  display:grid;
+  width:40px;
+  height:40px;
+  min-width:40px;
+  padding:0;
+  place-items:center;
+  border:1px solid var(--ng-shell-card-border,var(--line,#d7e0ef));
+  border-radius:12px;
+  color:var(--ng-shell-text,var(--text,#182337));
+  background-color:color-mix(in srgb,var(--ng-shell-surface-strong,var(--ng-panel-solid,var(--card,#fff))) 92%,var(--ng-shell-primary,var(--primary,#5b6ff0)) 8%);
+  box-shadow:inset 0 1px color-mix(in srgb,var(--ng-shell-surface-strong,#fff) 72%,transparent),0 6px 14px color-mix(in srgb,var(--ng-shell-text,#182337) 10%,transparent);
+  cursor:pointer;
+}
+.ng-profile-dialog__profile { position:relative; min-height:205px; background:var(--ng-surface-decor),var(--ng-shell-surface-strong,var(--ng-surface-strong,var(--card,#fff))); }
+.ng-profile-dialog__cover {
+  position:relative;
+  height:106px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 74% 34%,rgba(255,255,255,.3),transparent 9%),
+    linear-gradient(125deg,color-mix(in srgb,var(--ng-shell-primary,var(--primary,#5b6ff0)) 72%,var(--ng-shell-surface-strong,#17265a)),color-mix(in srgb,var(--ng-shell-accent,#28c9d7) 58%,var(--ng-shell-surface-strong,#223b77)));
+  border-bottom:1px solid color-mix(in srgb,var(--ng-shell-primary,var(--primary,#5b6ff0)) 30%,var(--ng-shell-card-border,var(--line,#d7e0ef)));
+}
+.ng-profile-dialog__cover::before,.ng-profile-dialog__cover::after { content:""; position:absolute; border:1px solid rgba(255,255,255,.18); border-radius:50%; }
+.ng-profile-dialog__cover::before { width:190px; height:190px; right:-44px; top:-104px; }
+.ng-profile-dialog__cover::after { width:104px; height:104px; right:64px; top:-62px; }
+.ng-profile-dialog__cover i { position:absolute; width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.68); box-shadow:0 0 14px #fff; }
+.ng-profile-dialog__cover i:nth-child(1) { left:12%; top:30%; }.ng-profile-dialog__cover i:nth-child(2) { left:43%; top:58%; }.ng-profile-dialog__cover i:nth-child(3) { right:16%; top:66%; }
+.ng-profile-dialog__identity { position:relative; z-index:2; display:grid; padding:0 18px 18px; margin-top:-29px; }
+.ng-profile-dialog__identity .ng-identity { box-sizing:border-box; width:100%; max-width:100%; padding:10px 14px 10px 10px; border:1px solid var(--ng-shell-card-border,var(--line,#d7e0ef)); border-radius:16px; background:var(--ng-shell-surface-strong,var(--ng-panel-solid,var(--card,#fff))); box-shadow:0 9px 24px color-mix(in srgb,var(--ng-shell-text,#182337) 13%,transparent); }
+.ng-profile-dialog__identity .ng-identity-frame { width:70px; height:70px; }
+.ng-profile-dialog__identity .ng-identity-avatar { inset:var(--ng-avatar-inset); width:auto; height:auto; font-size:24px; }
+.ng-profile-dialog__identity .ng-identity-name { max-width:18ch; font-size:19px; }
+.ng-profile-dialog__identity p { margin:12px 2px 3px; color:var(--ng-shell-muted,var(--muted,#71809a)); font-size:13px; line-height:1.65; letter-spacing:.01em; }
+.ng-profile-dialog__identity > span:last-child:not(.ng-identity) { color:var(--ng-shell-muted,var(--muted,#71809a)); font-size:12px; }
+.ng-profile-dialog__content { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:0 18px 18px; background:var(--ng-surface-decor),var(--ng-shell-surface-strong,var(--ng-surface-strong,var(--card,#fff))); }
+.ng-profile-dialog__identity-badges { display:flex; min-width:0; flex-wrap:wrap; gap:6px; }
+.ng-profile-dialog__signature { max-width:62ch; overflow-wrap:anywhere; }
+.ng-profile-dialog__level-card { grid-column:1 / -1; display:grid; gap:9px; padding:15px; border:1px solid color-mix(in srgb,var(--ng-shell-primary,var(--primary,#5b6ff0)) 30%,var(--ng-shell-card-border,var(--line,#d7e0ef))); border-radius:15px; background:linear-gradient(135deg,color-mix(in srgb,var(--ng-shell-primary,var(--primary,#5b6ff0)) 9%,var(--ng-shell-surface-strong,var(--ng-surface-strong,var(--card,#fff)))),var(--ng-shell-surface-strong,var(--ng-surface-strong,var(--card,#fff)))); }
+.ng-profile-dialog__level-top { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; }
+.ng-profile-dialog__level-top > div { display:grid; gap:6px; min-width:0; }
+.ng-profile-dialog__level-top strong { color:var(--ng-shell-text,var(--text,#182337)); font-size:15px; }
+.ng-profile-dialog__level-top > span,.ng-profile-dialog__level-card small { color:var(--ng-shell-muted,var(--muted,#71809a)); font-size:11px; }
+.ng-profile-dialog__level-card progress { width:100%; height:8px; overflow:hidden; border:0; border-radius:999px; accent-color:var(--ng-shell-primary,var(--primary,#5b6ff0)); }
+.ng-profile-dialog__level-card progress::-webkit-progress-bar { border-radius:999px; background:color-mix(in srgb,var(--ng-shell-primary,var(--primary,#5b6ff0)) 12%,transparent); }
+.ng-profile-dialog__level-card progress::-webkit-progress-value { border-radius:999px; background:linear-gradient(90deg,var(--ng-shell-primary,var(--primary,#5b6ff0)),var(--ng-shell-accent,#28c9d7)); }
+.ng-profile-dialog__section { min-width:0; padding:15px; border:1px solid var(--ng-shell-card-border,var(--line,#d7e0ef)); border-radius:15px; background:var(--ng-surface-decor),var(--ng-shell-surface-strong,var(--ng-surface-strong,var(--card,#fff))); box-shadow:0 4px 14px color-mix(in srgb,var(--ng-shell-text,#182337) 4%,transparent); }
+.ng-profile-dialog__section--identity,.ng-profile-dialog__section--posts { grid-column:1 / -1; }
+.ng-profile-dialog .ng-profile-dialog__section > header {
+  position:static!important;
+  display:flex;
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  margin:0 0 13px!important;
+  padding:0!important;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:none!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.ng-profile-dialog__section h3 { margin:0; color:var(--ng-shell-text,var(--text,#182337)); font-size:16px; }
+.ng-profile-dialog__section header span { color:var(--ng-shell-muted,var(--muted,#71809a)); font-size:12px; }
+.ng-profile-dialog__posts { display:grid; gap:0; }
+.ng-profile-dialog__posts article { padding:11px 0; border-top:1px solid var(--ng-shell-card-border,var(--line,#d7e0ef)); }
+.ng-profile-dialog__posts article:first-child { padding-top:0; border-top:0; }
+.ng-profile-dialog__posts article:last-child { padding-bottom:0; }
+.ng-profile-dialog__posts p { display:-webkit-box; margin:0 0 5px; overflow:hidden; color:var(--ng-shell-text,var(--text,#182337)); font-size:13px; line-height:1.65; overflow-wrap:anywhere; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+.ng-profile-dialog__posts time,.ng-profile-dialog__empty { color:var(--ng-shell-muted,var(--muted,#71809a)); font-size:12px; }
+.ng-profile-dialog__empty { margin:0; padding:8px 0; }
+.ng-profile-dialog__privacy { grid-column:1 / -1; display:flex; margin:0; padding:12px 14px; align-items:flex-start; gap:9px; border:1px solid color-mix(in srgb,var(--ng-shell-primary,var(--primary,#5b6ff0)) 16%,var(--ng-shell-card-border,var(--line,#d7e0ef))); border-radius:13px; color:var(--ng-shell-muted,var(--muted,#71809a)); background:var(--ng-surface-decor),color-mix(in srgb,var(--ng-shell-primary,var(--primary,#5b6ff0)) 6%,var(--ng-shell-surface-strong,var(--ng-surface-strong,var(--card,#fff)))); font-size:12px; line-height:1.65; }
+.ng-profile-dialog__privacy > span { display:grid; width:20px; height:20px; flex:none; place-items:center; border-radius:50%; color:#fff; background:var(--ng-shell-primary,var(--primary,#5b6ff0)); font-size:11px; }
+.ng-profile-dialog__loading,.ng-profile-dialog__error { display:flex; min-height:360px; padding:36px 22px; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center; }
+.ng-profile-dialog__loading strong,.ng-profile-dialog__error strong { color:var(--ng-shell-text,var(--text,#182337)); font-size:17px; }
+.ng-profile-dialog__loading p,.ng-profile-dialog__error p { max-width:38ch; margin:0; color:var(--ng-shell-muted,var(--muted,#71809a)); font-size:13px; }
+.ng-profile-dialog__spinner { width:28px; height:28px; margin-bottom:6px; border:3px solid var(--ng-shell-card-border,var(--line,#d7e0ef)); border-top-color:var(--ng-shell-primary,var(--primary,#5b6ff0)); border-radius:50%; }
+.ng-profile-dialog__retry { min-height:42px; margin-top:8px; padding:8px 18px; border:0; border-radius:12px; color:#fff; background:var(--ng-surface-decor),var(--ng-shell-primary,var(--primary,#5b6ff0)); font:inherit; font-weight:700; cursor:pointer; }
+.ng-profile-dialog__retry:focus-visible,.ng-profile-dialog__close:focus-visible { outline:3px solid color-mix(in srgb,var(--ng-shell-primary,var(--primary,#5b6ff0)) 34%,transparent); outline-offset:3px; }
+
+html[data-theme="dark"] .ng-profile-dialog {
+  box-shadow:0 28px 84px rgba(0,0,0,.54);
+}
+html[data-theme="dark"] .ng-profile-dialog__head { box-shadow:0 6px 18px rgba(0,0,0,.18); }
+html[data-theme="dark"] .ng-profile-dialog__identity .ng-identity,
+html[data-theme="dark"] .ng-profile-dialog__section { box-shadow:0 7px 20px rgba(0,0,0,.16); }
+
+@media(max-width:640px) {
+  .ng-profile-dialog { width:calc(100vw - 16px); max-height:calc(100dvh - 16px); border-radius:20px; }
+  .ng-profile-dialog__panel { max-height:calc(100dvh - 16px); scrollbar-gutter:auto; }
+  .ng-profile-dialog__head { min-height:62px; padding:9px 10px 8px 14px; }
+  .ng-profile-dialog__head strong { font-size:17px; }
+  .ng-profile-dialog__close { width:44px; height:44px; min-width:44px; }
+  .ng-profile-dialog__profile { min-height:205px; }
+  .ng-profile-dialog__cover { height:92px; }
+  .ng-profile-dialog__identity { padding:0 12px 14px; margin-top:-27px; }
+  .ng-profile-dialog__identity .ng-identity { padding:9px 12px 9px 9px; border-radius:17px; }
+  .ng-profile-dialog__identity .ng-identity-frame { width:68px; height:68px; }
+  .ng-profile-dialog__identity .ng-identity-avatar { inset:var(--ng-avatar-inset); width:auto; height:auto; font-size:21px; }
+  .ng-profile-dialog__identity .ng-identity-name { max-width:12ch; font-size:17px; }
+  .ng-profile-dialog__content { grid-template-columns:1fr; gap:10px; padding:0 12px calc(14px + env(safe-area-inset-bottom)); }
+  .ng-profile-dialog__level-card,.ng-profile-dialog__section--posts,.ng-profile-dialog__privacy { grid-column:auto; }
+  .ng-profile-dialog__section { padding:15px; border-radius:16px; }
+  .ng-profile-dialog__level-top { align-items:flex-start; flex-direction:column; gap:6px; }
+  .ng-profile-dialog__loading,.ng-profile-dialog__error { min-height:320px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ng-profile-dialog[open],.ng-profile-dialog__spinner { animation:none; }
+}
+/* Keep public-profile details compact without shrinking the avatar or hiding
+   identity, posts, level progress, and privacy information. */
+.ng-profile-dialog__cover{height:90px}
+.ng-profile-dialog__profile{min-height:188px}
+.ng-profile-dialog__content{gap:10px}
+.ng-profile-dialog__section{padding:12px}
+@media(min-width:480px) and (max-width:640px){
+  .ng-profile-dialog__content{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ng-profile-dialog__level-card,
+  .ng-profile-dialog__section--identity,
+  .ng-profile-dialog__section--posts,
+  .ng-profile-dialog__privacy{grid-column:1/-1}
+}
+@media(max-width:479px){.ng-profile-dialog__cover{height:78px}.ng-profile-dialog__profile{min-height:176px}}
